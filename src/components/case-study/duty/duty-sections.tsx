@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { DutyPrototype } from "@/components/case-study/duty/duty-prototype";
+import { LensCompare } from "@/components/case-study/duty/lens-compare";
 import { LensFrame } from "@/components/case-study/duty/lens-frame";
+import { LensVideo } from "@/components/case-study/duty/lens-video";
 import { MobileCarousel } from "@/components/case-study/duty/mobile-carousel";
 import { MobileTabs } from "@/components/case-study/duty/mobile-tabs";
 import { Header } from "@/components/layout/header";
@@ -58,7 +60,7 @@ export function DutyHero() {
 
           <div className="relative w-full lg:ml-6 lg:w-[460px] xl:w-[560px]">
             <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[320px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-mid)] opacity-[0.35] blur-[140px]" />
-            <LensFrame screen={dutyScreens.llamada} priority sizes="(min-width: 1280px) 560px, (min-width: 1024px) 460px, (min-width: 768px) 50vw, 100vw" className="relative drop-shadow-[0_40px_60px_rgb(0_0_0_/_50%)]" />
+            <LensVideo src={hero.video} screen={dutyScreens.llamada} className="drop-shadow-[0_40px_60px_rgb(0_0_0_/_50%)]" />
             <Chip {...hero.chips[0]} className="hidden lg:absolute lg:-top-20 lg:right-6 lg:block" />
             <Chip {...hero.chips[1]} className="hidden lg:absolute lg:-bottom-20 lg:left-6 lg:block" />
           </div>
@@ -287,11 +289,22 @@ export function DutySolution() {
                   <p className="text-[17px] leading-[1.5] text-[var(--color-text-secondary)] md:text-[18px] md:leading-[1.6]">{d.body}</p>
                 </div>
                 <div className="mt-6 max-md:mt-auto max-md:pt-6 md:mt-8">
+                  {d.compare && (
+                    <div className="hidden md:block">
+                      <LensCompare
+                        label="Comparar modo noche y modo día"
+                        left={{ label: d.screens[0].label, screen: dutyScreens[d.screens[0].id] }}
+                        right={{ label: d.screens[1].label, screen: dutyScreens[d.screens[1].id] }}
+                      />
+                    </div>
+                  )}
+                  <div className={d.compare ? "md:hidden" : ""}>
                   <MobileTabs
                     label={d.title}
                     desktop="md:grid-cols-2 md:gap-4"
                     tabs={d.screens.map((s) => ({ label: s.label, content: <LensFrame screen={dutyScreens[s.id]} sizes={HALF} /> }))}
                   />
+                  </div>
                 </div>
               </div>
             ),

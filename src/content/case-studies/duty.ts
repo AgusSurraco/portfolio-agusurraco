@@ -44,6 +44,7 @@ export const duty = {
     titleLine1: "El experto ve",
     titleLine2: "lo mismo que vos.",
     subtitle: "Un operario encuentra un incidente y le falta información para resolverlo. Con Duty pide ayuda por voz, desde el lente, y lo resuelve con un experto.",
+    video: "/videos/duty-llamada.mp4",
     chips: [
       { value: "5", label: "operarios entrevistados" },
       { value: "1", label: "solo punto con internet: la central" },
@@ -127,9 +128,9 @@ export const duty = {
       hint: "Tocá los comandos como si los dijeras en voz alta.",
     },
     decisions: [
-      { title: "Un plan B que no miente", body: "Sin señal, el operario graba un reporte con su voz y una foto. La pantalla dice «Todavía no lo recibió nadie». Es incómodo, pero creer que alguien ya está en camino es peor.", screens: [{ id: "sinSenal", label: "Avisa" }, { id: "guardado", label: "Guarda" }] as { id: DutyScreenId; label: string }[] },
-      { title: "Pensado para leer afuera", body: "Todos los textos superan un contraste de 7:1. Armé un modo día y otro noche, y saqué el blanco puro porque encandila tan cerca del ojo. Falta probarlo con el lente, al sol.", screens: [{ id: "sinSenal", label: "Noche" }, { id: "sinSenalDia", label: "Día" }] as { id: DutyScreenId; label: string }[] },
-      { title: "El incidente no termina en quien lo vio", body: "El turno siguiente ve los reportes antes de su primera rutina. Al final del día, el jefe recibe un resumen con los pendientes primero.", screens: [{ id: "turno", label: "Turno siguiente" }, { id: "resumen", label: "Jefe" }] as { id: DutyScreenId; label: string }[] },
+      { title: "Un plan B que no miente", compare: false, body: "Sin señal, el operario graba un reporte con su voz y una foto. La pantalla dice «Todavía no lo recibió nadie». Es incómodo, pero creer que alguien ya está en camino es peor.", screens: [{ id: "sinSenal", label: "Avisa" }, { id: "guardado", label: "Guarda" }] as { id: DutyScreenId; label: string }[] },
+      { title: "Pensado para leer afuera", compare: true, body: "Todos los textos superan un contraste de 7:1. Armé un modo día y otro noche, y saqué el blanco puro porque encandila tan cerca del ojo. Falta probarlo con el lente, al sol.", screens: [{ id: "sinSenal", label: "Noche" }, { id: "sinSenalDia", label: "Día" }] as { id: DutyScreenId; label: string }[] },
+      { title: "El incidente no termina en quien lo vio", compare: false, body: "El turno siguiente ve los reportes antes de su primera rutina. Al final del día, el jefe recibe un resumen con los pendientes primero.", screens: [{ id: "turno", label: "Turno siguiente" }, { id: "resumen", label: "Jefe" }] as { id: DutyScreenId; label: string }[] },
     ],
   },
   results: {
