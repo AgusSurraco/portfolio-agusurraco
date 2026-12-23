@@ -154,6 +154,7 @@ export const duty = {
       { title: "¿Entiende qué le marca el experto?", body: "Si mira la pieza equivocada, la marca no alcanza." },
       { title: "¿Sabe cuándo nadie recibió su aviso?", body: "Si una sola persona cree que ya avisó, corrijo la pantalla antes de seguir." },
     ],
+    behance: { label: "Ver caso en Behance ↗", href: "https://www.behance.net/gallery/260386927/Duty-Product-Design-con-IA-Lentes-inteligentes" },
     eyebrow: "Aprendizaje",
     learningTitle: "Resolver bien el pedido no alcanza si el pedido no es el problema",
     learning: "Las entrevistas ya mostraban dónde estaba el dolor. Hoy llevaría ese hallazgo a la mesa antes, y con más fuerza: como el motivo para cambiar el alcance.",

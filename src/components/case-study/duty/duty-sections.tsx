@@ -7,6 +7,7 @@ import { MobileCarousel } from "@/components/case-study/duty/mobile-carousel";
 import { MobileTabs } from "@/components/case-study/duty/mobile-tabs";
 import { Header } from "@/components/layout/header";
 import { ProjectCard } from "@/components/projects/project-card";
+import { brutalistButtonAlt } from "@/components/ui/button";
 import { Chip, glass } from "@/components/ui/chip";
 import { Section, SectionLabel, card, container } from "@/components/ui/section";
 import { duty, dutyScreens } from "@/content/case-studies/duty";
@@ -376,7 +377,10 @@ export function DutyResults() {
         <p className="text-[12px] uppercase tracking-[3px] text-[var(--accent-light)]">{results.eyebrow}</p>
         <div className="mt-4 grid gap-6 md:grid-cols-2 md:gap-16">
           <h3 className="font-display text-[32px] font-extrabold leading-[1.1] tracking-[-1px] md:text-[40px]">{results.learningTitle}</h3>
-          <p className={lead}>{results.learning}</p>
+          <div>
+            <p className={lead}>{results.learning}</p>
+            <a href={results.behance.href} target="_blank" rel="noopener noreferrer" className={`${brutalistButtonAlt} mt-8 w-full bg-transparent sm:w-auto`}>{results.behance.label}</a>
+          </div>
         </div>
       </div>
     </Section>
