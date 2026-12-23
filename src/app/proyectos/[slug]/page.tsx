@@ -12,6 +12,7 @@ import { NextCase } from "@/components/case-study/next-case";
 import { Footer } from "@/components/layout/footer";
 import { caseStudies } from "@/content/case-studies/postsmart";
 import { featuredProjects } from "@/content/projects";
+import { JsonLd, buildMetadata, caseJsonLd } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -27,7 +28,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const study = getCaseStudy((await params).slug);
-  return study ? study.meta : {};
+  return study ? buildMetadata({ ...study.meta, path: `/proyectos/${study.slug}`, image: `/images/og/${study.slug}.jpg`, imageAlt: study.meta.title }) : {};
 }
 
 export default async function CaseStudyPage({ params }: Params) {
@@ -35,6 +36,7 @@ export default async function CaseStudyPage({ params }: Params) {
   if (!study) notFound();
   return (
     <main className="theme-postsmart">
+      <JsonLd data={caseJsonLd({ name: "PostSmart", description: study.meta.description, path: `/proyectos/${study.slug}`, image: `/images/og/${study.slug}.jpg`, keywords: ["Product Design", "UX/UI", "Rediseño", "Punto de venta", "Pagos"] })} />
       <CaseNav nav={study.nav} />
       <CsHero hero={study.hero} />
       <CsContext context={study.context} />

@@ -6,8 +6,8 @@ export type Stat = { value: string; label: string; detail: string };
 export const postsmart = {
   slug: "postsmart",
   meta: {
-    title: "PostSmart — Caso de estudio · Neky Surraco",
-    description: "Rediseño del flujo de cobro de PostSmart, la app de Posnet para comercios que cobran bajo presión.",
+    title: "PostSmart: rediseño UX/UI para cobros | Agustina Surraco",
+    description: "Caso de estudio UX/UI: rediseño del flujo de cobro de PostSmart, la app de Posnet para comercios que cobran bajo presión.",
   },
   nav: {
     label: "Secciones del caso",

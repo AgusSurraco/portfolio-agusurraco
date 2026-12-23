@@ -26,8 +26,8 @@ export type DutyScreenId = keyof typeof dutyScreens;
 export const duty = {
   slug: "ypf-refineria",
   meta: {
-    title: "Duty, YPF Refinería — Caso de estudio · Neky Surraco",
-    description: "Diseño de producto para lentes inteligentes: un operario de planta pide ayuda por voz y un experto ve lo mismo que él para resolver un incidente.",
+    title: "YPF: diseño UX para lentes inteligentes | Agustina Surraco",
+    description: "Caso de estudio de Product Design: un operario pide ayuda por voz desde un lente inteligente y un experto ve lo mismo que él. Entrevistas, SDD, MVP e IA.",
   },
   nav: {
     label: "Secciones del caso",
