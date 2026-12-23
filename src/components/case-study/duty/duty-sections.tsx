@@ -1,0 +1,294 @@
+import type { ReactNode } from "react";
+import { DutyPrototype } from "@/components/case-study/duty/duty-prototype";
+import { LensFrame } from "@/components/case-study/duty/lens-frame";
+import { Header } from "@/components/layout/header";
+import { ProjectCard } from "@/components/projects/project-card";
+import { Chip, glass } from "@/components/ui/chip";
+import { Section, SectionLabel, card, container } from "@/components/ui/section";
+import { duty, dutyScreens } from "@/content/case-studies/duty";
+import { featuredProjects } from "@/content/projects";
+
+const h2 = "font-display text-[36px] font-extrabold leading-[1.1] tracking-[-1.5px] md:text-[48px]";
+const h3 = "font-display text-[28px] font-extrabold leading-[1.15] tracking-[-1px] md:text-[36px]";
+const lead = "text-[18px] leading-[1.6] text-[var(--color-text-secondary)]";
+const accentCard = "rounded-[var(--radius-xl)] bg-[var(--accent)] text-[var(--on-accent)]";
+const HALF = "(min-width: 1024px) 472px, (min-width: 768px) 50vw, 100vw";
+
+export function DutyHero() {
+  const { hero } = duty;
+  return (
+    <section
+      id="inicio"
+      className="relative flex min-h-[780px] flex-col overflow-hidden"
+      style={{
+        backgroundColor: "var(--color-bg-base)",
+        backgroundImage:
+          "radial-gradient(circle at 78% 42%, color-mix(in srgb, var(--accent-mid) 34%, transparent), transparent 52%), radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 46%)",
+      }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgb(255 255 255 / 4%) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 4%) 1px, transparent 1px)",
+          backgroundSize: "120px 120px",
+        }}
+      />
+      <Header />
+
+      <div className={`relative flex flex-1 flex-col pt-[107px] ${container}`}>
+        <div className="grid flex-1 items-center gap-12 pb-12 md:grid-cols-2 md:gap-8">
+          <div>
+            <div className="flex flex-wrap items-center gap-4">
+              <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-[14px] bg-[var(--accent)] font-display text-[28px] font-extrabold text-[var(--on-accent)]">D</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.18] bg-white/[0.06] px-4 py-2 font-sans text-[12px] font-medium tracking-[1.5px]">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--accent-light)]" />
+                {hero.pill}
+              </span>
+            </div>
+            <h1 className="mt-8 font-display text-[clamp(40px,5.2vw,56px)] font-extrabold leading-[1.04] tracking-[-2.5px]">
+              <span className="block">{hero.titleLine1}</span>
+              <span className="block text-[var(--accent-light)] md:whitespace-nowrap">{hero.titleLine2}</span>
+            </h1>
+            <p className="mt-6 max-w-[460px] font-sans text-[20px] font-light leading-[1.5] text-white/75">{hero.subtitle}</p>
+          </div>
+
+          <div className="relative w-full lg:ml-6 lg:w-[460px] xl:w-[560px]">
+            <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[320px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-mid)] opacity-[0.35] blur-[140px]" />
+            <LensFrame screen={dutyScreens.llamada} priority sizes="(min-width: 1280px) 560px, (min-width: 1024px) 460px, (min-width: 768px) 50vw, 100vw" className="relative drop-shadow-[0_40px_60px_rgb(0_0_0_/_50%)]" />
+            <Chip {...hero.chips[0]} className="hidden lg:absolute lg:-top-20 lg:right-6 lg:block" />
+            <Chip {...hero.chips[1]} className="hidden lg:absolute lg:-bottom-20 lg:left-6 lg:block" />
+          </div>
+
+          <div className="flex flex-col gap-3 md:col-span-2 md:flex-row lg:hidden">
+            {hero.chips.map((chip) => <Chip key={chip.label} {...chip} className="relative" />)}
+          </div>
+        </div>
+      </div>
+
+      <dl className={`relative ${glass} mx-auto grid w-full max-w-[960px] grid-cols-2 gap-x-6 gap-y-4 rounded-t-[20px] border-b-0 px-6 py-5 md:grid-cols-5`}>
+        {hero.meta.map((item) => (
+          <div key={item.label} className={item.label === "Herramientas" ? "col-span-2 md:col-span-1" : ""}>
+            <dt className="text-[11px] uppercase tracking-[2px] text-[var(--color-text-secondary)]">{item.label}</dt>
+            <dd className="mt-1 text-sm text-white/90">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function DutyContext() {
+  const { context } = duty;
+  return (
+    <Section id="contexto" ghost="01" label={context.label}>
+      <div className="mt-10 grid gap-10 md:grid-cols-[414fr_470fr] md:gap-[76px]">
+        <div>
+          <h2 className={h2}>{context.title}</h2>
+          {context.paragraphs.map((p) => <p key={p} className={`mt-6 ${lead}`}>{p}</p>)}
+        </div>
+        <div className="grid content-start grid-cols-2 gap-3">
+          <div className={`col-span-2 p-6 md:p-8 ${accentCard}`}>
+            <p className="font-sans text-[44px] font-bold leading-none tracking-[-1.5px] md:text-[64px]">{context.bigCard.title}</p>
+            <p className="mt-4 text-base">{context.bigCard.body}</p>
+          </div>
+          {context.cards.map((c) => (
+            <div key={c.title} className={`${card} p-5 md:p-6`}>
+              <p className="font-display text-[20px] font-bold leading-tight md:text-[24px]">{c.title}</p>
+              <p className="mt-2 text-sm text-[var(--color-text-secondary)]">{c.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+export function DutyProblem() {
+  const { problem } = duty;
+  return (
+    <Section id="problema" ghost="02" label={problem.label}>
+      <h2 className="mt-10 max-w-[860px] font-sans text-[30px] font-light leading-[1.25] tracking-[-.5px] md:text-[48px] md:tracking-[-1px]">{problem.finding}</h2>
+      <p className="mt-6 text-sm uppercase tracking-[2px] text-[var(--color-text-secondary)]">{problem.attribution}</p>
+      <p className="mt-10 max-w-[760px] text-[20px] leading-[1.6] text-[var(--color-text-secondary)] md:text-[22px]">{problem.statement}</p>
+
+      <ul className="mt-12 grid gap-4 md:grid-cols-3">
+        {problem.cards.map((c, i) => (
+          <li key={c.title} className={`flex h-full flex-col p-6 ${i === 0 ? accentCard : card}`}>
+            <h3 className="font-display text-[22px] font-bold leading-tight">{c.title}</h3>
+            <p className={`mt-3 text-[15px] leading-[1.6] ${i === 0 ? "" : "text-[var(--color-text-secondary)]"}`}>{c.body}</p>
+          </li>
+        ))}
+      </ul>
+
+      <hr className="my-12 border-0 border-t border-[var(--border-subtle)] md:my-20" />
+
+      <div className="grid gap-6 md:grid-cols-2 md:gap-16">
+        <h3 className={h3}>{problem.rejected.title}</h3>
+        <div>
+          {problem.rejected.paragraphs.map((p, i) => <p key={p} className={`${lead} ${i ? "mt-4" : ""}`}>{p}</p>)}
+        </div>
+      </div>
+      <figure className="mt-10">
+        <div className="grid gap-4 md:grid-cols-2">
+          {problem.rejected.screens.map((id) => <LensFrame key={id} screen={dutyScreens[id]} sizes={HALF} />)}
+        </div>
+        <figcaption className="mt-4 text-sm text-[var(--color-text-secondary)]">{problem.rejected.caption}</figcaption>
+      </figure>
+    </Section>
+  );
+}
+
+function Step({ step, children }: { step: (typeof duty.process.steps)[number]; children?: ReactNode }) {
+  return (
+    <li className="pt-14 first:pt-10">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+        <div>
+          <p className="mb-2 font-sans text-[12px] font-medium uppercase tracking-[3px] text-[var(--accent-light)]">{step.eyebrow}</p>
+          <h3 className="font-display text-[26px] font-bold leading-tight tracking-[-.5px] md:text-[32px]">{step.title}</h3>
+        </div>
+        <span className="rounded-full border border-white/[0.18] bg-[var(--color-bg-base)] px-4 py-1.5 text-[12px] uppercase tracking-[2px]">{step.tag}</span>
+      </div>
+      <p className={`mt-6 max-w-[760px] ${lead}`}>{step.body}</p>
+      {children && <div className="mt-8">{children}</div>}
+    </li>
+  );
+}
+
+export function DutyProcess() {
+  const { process } = duty;
+  const [restart, spec, scope] = process.steps;
+  return (
+    <Section id="proceso" ghost="03" label={process.label}>
+      <h2 className="sr-only">Proceso</h2>
+      <ol>
+        <Step step={restart} />
+
+        <Step step={spec}>
+          <div className={`${card} overflow-hidden`}>
+            <table className="w-full border-collapse text-left text-[15px] leading-[1.5]">
+              <caption className="border-b border-[var(--border-subtle)] px-4 py-4 text-left text-[12px] uppercase tracking-[3px] text-[var(--color-text-secondary)] md:px-6">{process.auditTitle}</caption>
+              <thead>
+                <tr className="text-[12px] uppercase tracking-[1.5px] text-[var(--color-text-secondary)]">
+                  {process.auditHeaders.map((h) => <th key={h} scope="col" className="px-4 py-3 font-medium md:px-6">{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {process.audit.map((row) => (
+                  <tr key={row.before} className="border-t border-[var(--border-subtle)] align-top">
+                    <td className="w-1/2 px-4 py-4 text-[var(--color-text-secondary)] md:px-6">{row.before}</td>
+                    <td className="w-1/2 px-4 py-4 font-medium md:px-6">{row.after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Step>
+
+        <Step step={scope}>
+          <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
+            {process.scope.map((col, i) => (
+              <div key={col.title} className={`p-6 md:p-8 ${i === 0 ? accentCard : card}`}>
+                <h4 className="font-display text-[24px] font-extrabold leading-tight">{col.title}</h4>
+                <ul className="mt-4 flex flex-col gap-3">
+                  {col.items.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-[16px] leading-[1.5]">
+                      <span aria-hidden="true" className={`mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full ${i === 0 ? "bg-[var(--on-accent)]" : "bg-[var(--accent-light)]"}`} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Step>
+      </ol>
+    </Section>
+  );
+}
+
+export function DutySolution() {
+  const { solution } = duty;
+  return (
+    <Section id="solucion" ghost="04" label={solution.label}>
+      <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-16">
+        <h2 className={h2}>{solution.title}</h2>
+        <p className={lead}>{solution.paragraph}</p>
+      </div>
+
+      <ol className="mt-12 grid gap-x-4 gap-y-10 md:grid-cols-2">
+        {solution.flow.map((step, i) => (
+          <li key={step.id}>
+            <LensFrame screen={dutyScreens[step.id]} sizes={HALF} />
+            <h3 className="mt-5 font-display text-[22px] font-bold leading-tight"><span className="text-[var(--accent-light)]">{i + 1}.</span> {step.title}</h3>
+            <p className="mt-2 text-[16px] leading-[1.6] text-[var(--color-text-secondary)]">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <DutyPrototype content={solution.prototype} />
+
+      <div className="mt-20 flex flex-col gap-16 md:mt-28 md:gap-24">
+        {solution.decisions.map((d) => (
+          <div key={d.title}>
+            <div className="grid gap-4 md:grid-cols-2 md:gap-16">
+              <h3 className={h3}>{d.title}</h3>
+              <p className={lead}>{d.body}</p>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {d.screens.map((id) => <LensFrame key={id} screen={dutyScreens[id]} sizes={HALF} />)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function DutyResults() {
+  const { results } = duty;
+  return (
+    <Section id="resultado" ghost="05" label={results.label}>
+      <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-16">
+        <h2 className={h2}>{results.title}</h2>
+        <p className={lead}>{results.paragraph}</p>
+      </div>
+
+      <div className={`mt-12 p-6 md:p-10 ${accentCard}`}>
+        <p className="text-[15px] font-medium">{results.questionLabel}</p>
+        <p className="mt-3 max-w-[760px] font-display text-[30px] font-extrabold leading-[1.1] tracking-[-1px] md:text-[48px] md:tracking-[-1.5px]">{results.question}</p>
+      </div>
+      <ul className="mt-4 grid gap-4 md:grid-cols-3">
+        {results.checks.map((c) => (
+          <li key={c.title} className={`${card} p-6`}>
+            <h3 className="font-display text-[20px] font-bold leading-tight">{c.title}</h3>
+            <p className="mt-3 text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">{c.body}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-20 md:mt-28">
+        <p className="text-[12px] uppercase tracking-[3px] text-[var(--accent-light)]">{results.eyebrow}</p>
+        <div className="mt-4 grid gap-6 md:grid-cols-2 md:gap-16">
+          <h3 className="font-display text-[32px] font-extrabold leading-[1.1] tracking-[-1px] md:text-[40px]">{results.learningTitle}</h3>
+          <p className={lead}>{results.learning}</p>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+// El próximo caso publicado (saltea los que están en construcción).
+export function DutyNextCase() {
+  const next = featuredProjects.find((p) => p.slug !== duty.slug && p.status === "live");
+  if (!next) return null;
+  return (
+    <section aria-label="Siguiente caso" className="pt-20 md:pt-[120px]">
+      <div className={container}>
+        <SectionLabel>Siguiente caso</SectionLabel>
+        <div className="mt-8"><ProjectCard project={next} /></div>
+      </div>
+    </section>
+  );
+}

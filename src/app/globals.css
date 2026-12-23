@@ -38,8 +38,16 @@
   --accent-mid: #1E88E5;
   --on-accent: #FFFFFF;
 }
+/* Duty: el ámbar es el color de aviso de la interfaz del lente */
+.theme-duty {
+  --accent: #F5A524;
+  --accent-light: #FFC05C;
+  --accent-mid: #E08A00;
+  --on-accent: #0A0A0A;
+  --cs-marquee-star: var(--on-accent);
+}
 /* Alias para no romper lo existente */
-.theme-nk, .theme-postsmart {
+.theme-nk, .theme-postsmart, .theme-duty {
   --cs-accent: var(--accent);
   --cs-accent-light: var(--accent-light);
   --cs-accent-mid: var(--accent-mid);
