@@ -50,7 +50,7 @@ export const duty = {
     ],
     meta: [
       { label: "Rol", value: "Product Designer" },
-      { label: "Cliente", value: "YPF, desde una consultora" },
+      { label: "Cliente", value: "YPF, vía consultora" },
       { label: "Duración", value: "1 año" },
       { label: "Dispositivo", value: "Lente H1, por voz" },
       { label: "Herramientas", value: "Figma - Claude" },
@@ -60,7 +60,7 @@ export const duty = {
     label: "01 — Contexto",
     title: "Me pidieron digitalizar una planilla",
     paragraphs: [
-      "Los operarios de planta completan planillas en cada rutina. En la consultora donde trabajaba, el pedido era pasarlas a un lente inteligente que se maneja con la voz y deja las manos libres.",
+      "Los operarios de planta completan planillas en cada rutina. Trabajé de forma independiente para una consultora, y el pedido era pasarlas a un lente inteligente que se maneja con la voz y deja las manos libres.",
       "Entrevisté a 5 operarios antes de diseñar. La planilla molestaba, pero no era lo que más les dolía.",
     ],
     bigCard: { title: "Incidentes", body: "El dolor más fuerte que apareció en las entrevistas" },
@@ -80,9 +80,9 @@ export const duty = {
       { title: "Sin conexión", body: "Para avisar hay que dejar el lugar del incidente e ir hasta la central." },
     ],
     rejected: {
-      title: "La primera solución no pasó",
+      title: "La primera solución no avanzó",
       paragraphs: [
-        "La consultora decidió avanzar con las planillas digitales. YPF rechazó la propuesta porque no resolvía el problema real: los incidentes.",
+        "La consultora decidió ir por las planillas digitales. La app se desarrolló y se presentó a YPF, pero no avanzó: no resolvía el problema real, los incidentes.",
         "El incidente quedaba reducido a una respuesta más del formulario, que alguien iba a ver recién al sincronizar.",
       ],
       caption: "Versión de planillas digitales",
