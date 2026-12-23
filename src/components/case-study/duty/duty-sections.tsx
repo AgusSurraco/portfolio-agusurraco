@@ -242,6 +242,34 @@ export function DutyProcess() {
             }))}
           />
         </Step>
+
+        <Step step={process.ai.step}>
+          <MobileTabs
+            label="Reparto del trabajo con IA"
+            desktop="md:grid-cols-2 md:gap-4"
+            tabs={process.ai.columns.map((col) => ({
+              label: col.title,
+              content: (
+                <div className={`h-full p-6 md:p-8 ${card}`}>
+                  <h4 className="font-display text-[24px] font-extrabold leading-tight">{col.title}</h4>
+                  <ul className="mt-4 flex flex-col gap-3">
+                    {col.items.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-[16px] leading-[1.5]">
+                        <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-light)]" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ),
+            }))}
+          />
+          <div className={`mt-4 p-6 md:p-8 ${accentCard}`}>
+            <p className="text-[15px] font-medium">{process.ai.fixLabel}</p>
+            <p className="mt-3 max-w-[760px] font-display text-[24px] font-extrabold leading-[1.15] tracking-[-.5px] md:text-[32px]">{process.ai.fixTitle}</p>
+            <p className="mt-4 max-w-[720px] text-[17px] leading-[1.55]">{process.ai.fixBody}</p>
+          </div>
+        </Step>
       </ol>
     </Section>
   );

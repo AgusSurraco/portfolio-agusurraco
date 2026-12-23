@@ -99,6 +99,16 @@ export const duty = {
       { eyebrow: "PASO 2", title: "Primero la spec, después la pantalla", tag: "Spec-Driven Development", body: "Escribí requisitos y criterios de aceptación, y contrasté cada pantalla con ellos. Así encontré problemas en mi propio diseño antes de seguir." },
       { eyebrow: "PASO 3", title: "Un MVP y un plan de mejoras", tag: "Alcance", body: "La ayuda de un experto necesita señal, y en el campo no hay. Por eso el MVP es un piloto en un área de la planta con cobertura instalada. Si funciona ahí, hay un motivo para llevar señal al resto." },
     ],
+    ai: {
+      step: { eyebrow: "PASO 4", title: "La IA aceleró. El criterio lo puse yo", tag: "IA en el proceso", body: "Hice el rediseño con Claude. Me ayudó a ir más rápido, y también se equivocó. Ahí es donde más importó haber hablado con los operarios." },
+      columns: [
+        { title: "Qué hizo la IA", items: ["Redactar conmigo la spec y los criterios", "Contrastar cada pantalla con la spec", "Armar pantallas y prototipo en Figma", "Medir el contraste de todos los textos"] },
+        { title: "Qué hice yo", items: ["Las entrevistas con los operarios", "Definir cuál era el problema", "Decidir qué entraba en el MVP", "Revisar, corregir y aprobar cada paso"] },
+      ],
+      fixLabel: "Dónde la corregí",
+      fixTitle: "La IA dejaba al experto para una segunda etapa, porque en el campo no hay señal.",
+      fixBody: "Pero el dolor era la falta de información, y sin experto no se resolvía. Lo puse en el centro del MVP, y de ahí salió el piloto en un área con cobertura.",
+    },
     auditTitle: "LO QUE MOSTRÓ LA SPEC",
     auditHeaders: ["Qué fallaba", "Cómo quedó"],
     audit: [
