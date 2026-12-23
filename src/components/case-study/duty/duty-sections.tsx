@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { DutyPrototype } from "@/components/case-study/duty/duty-prototype";
 import { LensFrame } from "@/components/case-study/duty/lens-frame";
+import { MobileCarousel } from "@/components/case-study/duty/mobile-carousel";
+import { MobileTabs } from "@/components/case-study/duty/mobile-tabs";
 import { Header } from "@/components/layout/header";
 import { ProjectCard } from "@/components/projects/project-card";
 import { Chip, glass } from "@/components/ui/chip";
@@ -19,7 +21,7 @@ export function DutyHero() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[780px] flex-col overflow-hidden"
+      className="relative flex flex-col md:min-h-[780px] overflow-hidden"
       style={{
         backgroundColor: "var(--color-bg-base)",
         backgroundImage:
@@ -61,7 +63,7 @@ export function DutyHero() {
             <Chip {...hero.chips[1]} className="hidden lg:absolute lg:-bottom-20 lg:left-6 lg:block" />
           </div>
 
-          <div className="flex flex-col gap-3 md:col-span-2 md:flex-row lg:hidden">
+          <div className="grid grid-cols-2 gap-3 md:col-span-2 md:flex lg:hidden">
             {hero.chips.map((chip) => <Chip key={chip.label} {...chip} className="relative" />)}
           </div>
         </div>
@@ -113,14 +115,21 @@ export function DutyProblem() {
       <p className="mt-6 text-sm uppercase tracking-[2px] text-[var(--color-text-secondary)]">{problem.attribution}</p>
       <p className="mt-10 max-w-[760px] text-[20px] leading-[1.6] text-[var(--color-text-secondary)] md:text-[22px]">{problem.statement}</p>
 
-      <ul className="mt-12 grid gap-4 md:grid-cols-3">
-        {problem.cards.map((c, i) => (
-          <li key={c.title} className={`flex h-full flex-col p-6 ${i === 0 ? accentCard : card}`}>
-            <h3 className="font-display text-[22px] font-bold leading-tight">{c.title}</h3>
-            <p className={`mt-3 text-[15px] leading-[1.6] ${i === 0 ? "" : "text-[var(--color-text-secondary)]"}`}>{c.body}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-12">
+        <MobileCarousel
+          label="Qué le falta al operario"
+          desktop="md:grid-cols-3 md:gap-4"
+          items={problem.cards.map((c, i) => ({
+            key: c.title,
+            content: (
+              <div className={`flex h-full flex-col p-6 ${i === 0 ? accentCard : card}`}>
+                <h3 className="font-display text-[24px] font-bold leading-tight md:text-[22px]">{c.title}</h3>
+                <p className={`mt-3 text-[17px] leading-[1.5] md:text-[15px] md:leading-[1.6] ${i === 0 ? "" : "text-[var(--color-text-secondary)]"}`}>{c.body}</p>
+              </div>
+            ),
+          }))}
+        />
+      </div>
 
       <hr className="my-12 border-0 border-t border-[var(--border-subtle)] md:my-20" />
 
@@ -131,9 +140,11 @@ export function DutyProblem() {
         </div>
       </div>
       <figure className="mt-10">
-        <div className="grid gap-4 md:grid-cols-2">
-          {problem.rejected.screens.map((id) => <LensFrame key={id} screen={dutyScreens[id]} sizes={HALF} />)}
-        </div>
+        <MobileTabs
+          label="Pantallas de la primera solución"
+          desktop="md:grid-cols-2 md:gap-4"
+          tabs={problem.rejected.screens.map((s) => ({ label: s.label, content: <LensFrame screen={dutyScreens[s.id]} sizes={HALF} /> }))}
+        />
         <figcaption className="mt-4 text-sm text-[var(--color-text-secondary)]">{problem.rejected.caption}</figcaption>
       </figure>
     </Section>
@@ -166,7 +177,28 @@ export function DutyProcess() {
         <Step step={restart} />
 
         <Step step={spec}>
-          <div className={`${card} overflow-hidden`}>
+          <div className="md:hidden">
+            <MobileCarousel
+              label="Lo que mostró la spec"
+              desktop=""
+              items={process.audit.map((row) => ({
+                key: row.before,
+                content: (
+                  <div className={`${card} flex h-full flex-col overflow-hidden`}>
+                    <div className="p-5">
+                      <p className="text-[13px] text-[var(--color-text-secondary)]">{process.auditHeaders[0]}</p>
+                      <p className="mt-1 text-[17px] leading-[1.45] text-[var(--color-text-secondary)]">{row.before}</p>
+                    </div>
+                    <div className="flex-1 border-t border-[var(--border-subtle)] bg-white/[0.05] p-5">
+                      <p className="text-[13px] text-[var(--accent-light)]">{process.auditHeaders[1]}</p>
+                      <p className="mt-1 font-display text-[21px] font-bold leading-[1.25]">{row.after}</p>
+                    </div>
+                  </div>
+                ),
+              }))}
+            />
+          </div>
+          <div className={`${card} hidden overflow-hidden md:block`}>
             <table className="w-full border-collapse text-left text-[15px] leading-[1.5]">
               <caption className="border-b border-[var(--border-subtle)] px-4 py-4 text-left text-[12px] uppercase tracking-[3px] text-[var(--color-text-secondary)] md:px-6">{process.auditTitle}</caption>
               <thead>
@@ -187,21 +219,26 @@ export function DutyProcess() {
         </Step>
 
         <Step step={scope}>
-          <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
-            {process.scope.map((col, i) => (
-              <div key={col.title} className={`p-6 md:p-8 ${i === 0 ? accentCard : card}`}>
-                <h4 className="font-display text-[24px] font-extrabold leading-tight">{col.title}</h4>
-                <ul className="mt-4 flex flex-col gap-3">
-                  {col.items.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[16px] leading-[1.5]">
-                      <span aria-hidden="true" className={`mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full ${i === 0 ? "bg-[var(--on-accent)]" : "bg-[var(--accent-light)]"}`} />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <MobileTabs
+            label="Alcance"
+            desktop="md:grid-cols-[3fr_2fr] md:gap-4"
+            tabs={process.scope.map((col, i) => ({
+              label: col.title,
+              content: (
+                <div className={`h-full p-6 md:p-8 ${i === 0 ? accentCard : card}`}>
+                  <h4 className="font-display text-[24px] font-extrabold leading-tight">{col.title}</h4>
+                  <ul className="mt-4 flex flex-col gap-3">
+                    {col.items.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-[16px] leading-[1.5]">
+                        <span aria-hidden="true" className={`mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full ${i === 0 ? "bg-[var(--on-accent)]" : "bg-[var(--accent-light)]"}`} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ),
+            }))}
+          />
         </Step>
       </ol>
     </Section>
@@ -217,30 +254,49 @@ export function DutySolution() {
         <p className={lead}>{solution.paragraph}</p>
       </div>
 
-      <ol className="mt-12 grid gap-x-4 gap-y-10 md:grid-cols-2">
-        {solution.flow.map((step, i) => (
-          <li key={step.id}>
-            <LensFrame screen={dutyScreens[step.id]} sizes={HALF} />
-            <h3 className="mt-5 font-display text-[22px] font-bold leading-tight"><span className="text-[var(--accent-light)]">{i + 1}.</span> {step.title}</h3>
-            <p className="mt-2 text-[16px] leading-[1.6] text-[var(--color-text-secondary)]">{step.body}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="mt-12">
+        <MobileCarousel
+          ordered
+          label="El recorrido, paso a paso"
+          desktop="md:grid-cols-2 md:gap-x-4 md:gap-y-10"
+          items={solution.flow.map((step, i) => ({
+            key: step.id,
+            content: (
+              <>
+                <LensFrame screen={dutyScreens[step.id]} sizes={HALF} />
+                <h3 className="mt-5 font-display text-[24px] font-bold leading-tight md:text-[22px]"><span className="text-[var(--accent-light)]">{i + 1}.</span> {step.title}</h3>
+                <p className="mt-2 text-[17px] leading-[1.5] text-[var(--color-text-secondary)] md:text-[16px] md:leading-[1.6]">{step.body}</p>
+              </>
+            ),
+          }))}
+        />
+      </div>
 
       <DutyPrototype content={solution.prototype} />
 
-      <div className="mt-20 flex flex-col gap-16 md:mt-28 md:gap-24">
-        {solution.decisions.map((d) => (
-          <div key={d.title}>
-            <div className="grid gap-4 md:grid-cols-2 md:gap-16">
-              <h3 className={h3}>{d.title}</h3>
-              <p className={lead}>{d.body}</p>
-            </div>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {d.screens.map((id) => <LensFrame key={id} screen={dutyScreens[id]} sizes={HALF} />)}
-            </div>
-          </div>
-        ))}
+      <div className="mt-20 md:mt-28">
+        <MobileCarousel
+          label="Decisiones de diseño"
+          desktop="md:grid-cols-1 md:gap-24"
+          items={solution.decisions.map((d) => ({
+            key: d.title,
+            content: (
+              <div className="flex h-full flex-col max-md:rounded-[var(--radius-xl)] max-md:border max-md:border-[var(--border-subtle)] max-md:bg-white/[0.04] max-md:p-4">
+                <div className="grid gap-3 md:grid-cols-2 md:gap-16">
+                  <h3 className={h3}>{d.title}</h3>
+                  <p className="text-[17px] leading-[1.5] text-[var(--color-text-secondary)] md:text-[18px] md:leading-[1.6]">{d.body}</p>
+                </div>
+                <div className="mt-6 max-md:mt-auto max-md:pt-6 md:mt-8">
+                  <MobileTabs
+                    label={d.title}
+                    desktop="md:grid-cols-2 md:gap-4"
+                    tabs={d.screens.map((s) => ({ label: s.label, content: <LensFrame screen={dutyScreens[s.id]} sizes={HALF} /> }))}
+                  />
+                </div>
+              </div>
+            ),
+          }))}
+        />
       </div>
     </Section>
   );
@@ -259,14 +315,21 @@ export function DutyResults() {
         <p className="text-[15px] font-medium">{results.questionLabel}</p>
         <p className="mt-3 max-w-[760px] font-display text-[30px] font-extrabold leading-[1.1] tracking-[-1px] md:text-[48px] md:tracking-[-1.5px]">{results.question}</p>
       </div>
-      <ul className="mt-4 grid gap-4 md:grid-cols-3">
-        {results.checks.map((c) => (
-          <li key={c.title} className={`${card} p-6`}>
-            <h3 className="font-display text-[20px] font-bold leading-tight">{c.title}</h3>
-            <p className="mt-3 text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">{c.body}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-4">
+        <MobileCarousel
+          label="Qué voy a mirar en la prueba"
+          desktop="md:grid-cols-3 md:gap-4"
+          items={results.checks.map((c) => ({
+            key: c.title,
+            content: (
+              <div className={`${card} h-full p-6`}>
+                <h3 className="font-display text-[22px] font-bold leading-tight md:text-[20px]">{c.title}</h3>
+                <p className="mt-3 text-[17px] leading-[1.5] text-[var(--color-text-secondary)] md:text-[15px] md:leading-[1.6]">{c.body}</p>
+              </div>
+            ),
+          }))}
+        />
+      </div>
 
       <div className="mt-20 md:mt-28">
         <p className="text-[12px] uppercase tracking-[3px] text-[var(--accent-light)]">{results.eyebrow}</p>
