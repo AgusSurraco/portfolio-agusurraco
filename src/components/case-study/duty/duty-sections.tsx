@@ -69,9 +69,9 @@ export function DutyHero() {
         </div>
       </div>
 
-      <dl className={`relative ${glass} mx-auto grid w-full max-w-[960px] grid-cols-2 gap-x-6 gap-y-4 rounded-t-[20px] border-b-0 px-6 py-5 md:grid-cols-5`}>
+      <dl className={`relative ${glass} mx-auto grid w-full max-w-[960px] grid-cols-2 gap-x-6 gap-y-4 rounded-t-[20px] border-b-0 px-6 py-5 md:grid-cols-3 lg:grid-cols-6`}>
         {hero.meta.map((item) => (
-          <div key={item.label} className={item.label === "Herramientas" ? "col-span-2 md:col-span-1" : ""}>
+          <div key={item.label}>
             <dt className="text-[11px] uppercase tracking-[2px] text-[var(--color-text-secondary)]">{item.label}</dt>
             <dd className="mt-1 text-sm text-white/90">{item.value}</dd>
           </div>

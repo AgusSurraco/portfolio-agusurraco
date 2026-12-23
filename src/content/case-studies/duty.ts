@@ -51,6 +51,7 @@ export const duty = {
     meta: [
       { label: "Rol", value: "Product Designer" },
       { label: "Cliente", value: "YPF, vía consultora" },
+      { label: "Año", value: "2023, rediseño 2026" },
       { label: "Duración", value: "1 año" },
       { label: "Dispositivo", value: "Lente H1, por voz" },
       { label: "Herramientas", value: "Figma - Claude" },
