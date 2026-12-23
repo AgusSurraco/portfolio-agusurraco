@@ -5,7 +5,7 @@ import { homeContent } from "@/content/home";
 import { OutlineButton } from "@/components/ui/button";
 
 const SCROLL_THRESHOLD = 50;
-const CV_HREF = "/cv/agustina-surraco-cv.pdf";
+const CV_HREF = "/cv/Agustina-Surraco-CV-Product-Designer.pdf";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
