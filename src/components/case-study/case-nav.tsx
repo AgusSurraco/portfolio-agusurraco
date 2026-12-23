@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { CaseStudy } from "@/content/case-studies/postsmart";
 
-export function CaseNav({ nav }: { nav: CaseStudy["nav"] }) {
+/** `wideRail`: el índice lateral aparece recién a 1400 px, para casos con contenido que ocupa todo el ancho. */
+export function CaseNav({ nav, wideRail = false }: { nav: CaseStudy["nav"]; wideRail?: boolean }) {
   const [active, setActive] = useState(nav.items[0].id);
   const [railVisible, setRailVisible] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
@@ -44,13 +45,13 @@ export function CaseNav({ nav }: { nav: CaseStudy["nav"] }) {
 
   return (
     <>
-      <div aria-hidden="true" className="fixed inset-x-0 top-[83px] z-40 h-0.5 xl:hidden">
+      <div aria-hidden="true" className={`fixed inset-x-0 top-[83px] z-40 h-0.5 ${wideRail ? "min-[1400px]:hidden" : "xl:hidden"}`}>
         <div ref={barRef} className="h-full origin-left bg-[var(--cs-accent-light)]" style={{ transform: "scaleX(0)" }} />
       </div>
 
       <nav
         aria-label={nav.label}
-        className={`fixed left-12 top-1/2 z-30 hidden -translate-y-1/2 motion-safe:transition-[opacity,visibility] motion-safe:duration-300 xl:block ${railVisible ? "visible opacity-100" : "invisible opacity-0"}`}
+        className={`fixed left-12 top-1/2 z-30 hidden -translate-y-1/2 motion-safe:transition-[opacity,visibility] motion-safe:duration-300 ${wideRail ? "min-[1400px]:block" : "xl:block"} ${railVisible ? "visible opacity-100" : "invisible opacity-0"}`}
       >
         <ul className="flex flex-col gap-[14px]">
           {nav.items.map((item) => {

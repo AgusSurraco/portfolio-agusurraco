@@ -110,24 +110,40 @@ export function DutyContext() {
   );
 }
 
+export function DutyScene() {
+  const { scene } = duty;
+  return (
+    <section aria-labelledby="escena" className="relative mt-20 h-[580px] overflow-hidden bg-[#0F1214] md:mt-[120px] md:h-auto md:aspect-[1400/680] md:max-h-[820px] md:w-full">
+      {/* eslint-disable-next-line @next/next/no-img-element -- SVG animado: next/image no aporta nada acá */}
+      <img src={scene.image} alt={scene.alt} width={1400} height={760} loading="lazy" className="absolute inset-x-0 bottom-0 h-[400px] w-full object-cover object-[80%_100%] md:h-full md:object-[50%_100%]" />
+      <div className={`relative pt-12 md:pt-[7vw] ${container}`}>
+        <p className="font-sans text-[12px] font-medium uppercase tracking-[3px] text-[var(--accent-light)]">{scene.label}</p>
+        <h2 id="escena" className="mt-4 max-w-[320px] font-display text-[40px] font-extrabold leading-[1.04] tracking-[-1.8px] md:max-w-[28vw] md:text-[clamp(36px,5vw,72px)] md:tracking-[-3px] xl:max-w-[360px]">{scene.title}</h2>
+      </div>
+    </section>
+  );
+}
+
 export function DutyProblem() {
   const { problem } = duty;
   return (
     <Section id="problema" ghost="02" label={problem.label}>
-      <h2 className="mt-10 max-w-[860px] font-sans text-[30px] font-light leading-[1.25] tracking-[-.5px] md:text-[48px] md:tracking-[-1px]">{problem.finding}</h2>
-      <p className="mt-6 text-sm uppercase tracking-[2px] text-[var(--color-text-secondary)]">{problem.attribution}</p>
+      <div className={`mt-10 p-7 pb-8 md:p-14 ${accentCard}`}>
+        <h2 className="font-display text-[38px] font-extrabold leading-[1.04] tracking-[-1.6px] md:text-[72px] md:leading-[1] md:tracking-[-3.2px]">{problem.finding}</h2>
+        <p className="mt-8 text-[15px] font-medium md:mt-14 md:text-base">{problem.attribution}</p>
+      </div>
       <p className="mt-10 max-w-[760px] text-[20px] leading-[1.6] text-[var(--color-text-secondary)] md:text-[22px]">{problem.statement}</p>
 
       <div className="mt-12">
         <MobileCarousel
           label="Qué le falta al operario"
           desktop="md:grid-cols-3 md:gap-4"
-          items={problem.cards.map((c, i) => ({
+          items={problem.cards.map((c) => ({
             key: c.title,
             content: (
-              <div className={`flex h-full flex-col p-6 ${i === 0 ? accentCard : card}`}>
+              <div className={`flex h-full flex-col p-6 ${card}`}>
                 <h3 className="font-display text-[24px] font-bold leading-tight md:text-[22px]">{c.title}</h3>
-                <p className={`mt-3 text-[17px] leading-[1.5] md:text-[15px] md:leading-[1.6] ${i === 0 ? "" : "text-[var(--color-text-secondary)]"}`}>{c.body}</p>
+                <p className={`mt-3 text-[17px] leading-[1.5] md:text-[15px] md:leading-[1.6] text-[var(--color-text-secondary)]`}>{c.body}</p>
               </div>
             ),
           }))}
@@ -177,7 +193,9 @@ export function DutyProcess() {
     <Section id="proceso" ghost="03" label={process.label}>
       <h2 className="sr-only">Proceso</h2>
       <ol>
-        <Step step={restart} />
+        <Step step={restart}>
+          <p className="rounded-[var(--radius-xl)] bg-[#E6E5DF] p-7 font-display text-[40px] font-extrabold leading-[1.02] tracking-[-1.8px] text-[#111] md:p-14 md:text-[84px] md:leading-[.98] md:tracking-[-4px]">{restart.question}</p>
+        </Step>
 
         <Step step={spec}>
           <div className="md:hidden">

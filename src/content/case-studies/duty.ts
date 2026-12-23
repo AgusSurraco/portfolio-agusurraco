@@ -71,6 +71,12 @@ export const duty = {
       { title: "Lejos de todo", body: "Internet hay solo en la central" },
     ],
   },
+  scene: {
+    label: "En el campo",
+    title: "Está solo, y la señal está lejos",
+    image: "/images/duty/operario.svg",
+    alt: "Ilustración de un operario con casco y lente inteligente que revisa una válvula junto a una bomba que pierde. La única señal está en la central, a lo lejos",
+  },
   problem: {
     label: "02 — Problema",
     statement: "Cuando algo falla en el campo, el operario necesita a alguien que sepa resolverlo. Pero internet hay solo en la central, y para contactar a un experto tiene que ir hasta ahí.",
@@ -95,7 +101,7 @@ export const duty = {
   process: {
     label: "03 — Proceso",
     steps: [
-      { eyebrow: "PASO 1", title: "Volver a empezar desde el incidente", tag: "Definición", body: "Retomé el proyecto por mi cuenta. Dejé de preguntarme cómo completar una planilla con la voz y pasé a otra pregunta: ¿cómo hace el operario para resolver el incidente sin irse del lugar?" },
+      { eyebrow: "PASO 1", title: "Volver a empezar desde el incidente", tag: "Definición", body: "Retomé el proyecto por mi cuenta. Dejé de preguntarme cómo completar una planilla con la voz y pasé a otra pregunta.", question: "¿Cómo resuelve el incidente sin irse del lugar?" },
       { eyebrow: "PASO 2", title: "Primero la spec, después la pantalla", tag: "Spec-Driven Development", body: "Escribí requisitos y criterios de aceptación, y contrasté cada pantalla con ellos. Así encontré problemas en mi propio diseño antes de seguir." },
       { eyebrow: "PASO 3", title: "Un MVP y un plan de mejoras", tag: "Alcance", body: "La ayuda de un experto necesita señal, y en el campo no hay. Por eso el MVP es un piloto en un área de la planta con cobertura instalada. Si funciona ahí, hay un motivo para llevar señal al resto." },
     ],
