@@ -99,6 +99,15 @@ export const postsmart = {
       "Ventas de hoy y última venta visibles sin entrar a un menú",
       "Anular con acceso propio, para corregir un error en el momento",
     ],
+    story: {
+      label: "El cobro rediseñado, en cuatro pasos",
+      steps: [
+        { verb: "Cargá", line: "Monto, tarjeta y cuotas en una sola pantalla.", image: "/images/postsmart/3d/paso-1.webp", alt: "Posnet azul en 3D: el monto, la tarjeta y las cuotas llegan a una sola pantalla" },
+        { verb: "Acercá", line: "La tarjeta se apoya en el lector.", image: "/images/postsmart/3d/paso-2.webp", alt: "Tarjeta verde sobre el lector sin contacto del posnet" },
+        { verb: "Confirmá", line: "Antes eran dos confirmaciones. Ahora es una.", image: "/images/postsmart/3d/paso-3.webp", alt: "Las dos pantallas de confirmación anteriores, a punto de unirse en el posnet" },
+        { verb: "Cobrá", line: "Pago aprobado, y sale el ticket.", image: "/images/postsmart/3d/paso-4.webp", alt: "Posnet con la pantalla Pago aprobado y el ticket impreso" },
+      ],
+    },
     compare: {
       eyebrow: "Qué cambió en el cobro",
       headers: ["Antes", "Después"],

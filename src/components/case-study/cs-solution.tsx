@@ -1,10 +1,13 @@
 import Image from "next/image";
 import { PosPrototype } from "@/components/case-study/pos-prototype";
-import { Section } from "@/components/ui/section";
+import { PosStory } from "@/components/case-study/pos-story";
+import { Reveal } from "@/components/ui/reveal";
+import { Section, container } from "@/components/ui/section";
 import type { CaseStudy } from "@/content/case-studies/postsmart";
 
 export function CsSolution({ solution, prototype }: { solution: CaseStudy["solution"]; prototype: CaseStudy["prototype"] }) {
   return (
+    <>
     <Section id="solucion" ghost="04" label={solution.label}>
       <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
         <div>
@@ -20,6 +23,10 @@ export function CsSolution({ solution, prototype }: { solution: CaseStudy["solut
           ))}
         </ul>
       </div>
+    </Section>
+    <PosStory story={solution.story} />
+    <div className="overflow-hidden">
+    <Reveal className={container}>
       <div className="mt-16 grid gap-10 md:grid-cols-[1fr_auto] md:gap-16">
         <div>
           <h3 className="text-[12px] uppercase tracking-[3px] text-[var(--cs-accent-light)]">{solution.compare.eyebrow}</h3>
@@ -59,6 +66,8 @@ export function CsSolution({ solution, prototype }: { solution: CaseStudy["solut
         className="mt-12 h-auto w-full rounded-[var(--radius-xl)]"
       />
       <PosPrototype prototype={prototype} />
-    </Section>
+    </Reveal>
+    </div>
+    </>
   );
 }
