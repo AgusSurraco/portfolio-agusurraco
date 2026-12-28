@@ -5,3 +5,6 @@ export const brutalistButton = "border-white shadow-[6px_6px_0_0_var(--color-whi
 
 // Misma forma y estados, con borde gris y sombra del acento.
 export const brutalistButtonAlt = brutalistButton.replace("border-white shadow-[6px_6px_0_0_var(--color-white)]", "border-[var(--border-strong)] shadow-[6px_6px_0_0_var(--accent-light)]");
+
+// Acción principal: el único botón relleno con el color de acento.
+export const sparkButton = "inline-flex min-h-[48px] items-center justify-center rounded-none border-2 border-[var(--spark)] bg-[var(--spark)] px-8 font-sans text-base font-medium uppercase text-[var(--color-bg-base)]! shadow-[6px_6px_0_0_var(--color-white)] outline-none transition-[transform,box-shadow,background-color] duration-[120ms] ease-linear hover:border-white hover:bg-white hover:shadow-[6px_6px_0_0_var(--spark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--spark)]";

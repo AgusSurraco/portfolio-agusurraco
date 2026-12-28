@@ -54,7 +54,7 @@ export function Interests() {
       <h2 className="mt-10 font-display text-[40px] font-extrabold leading-[1.1] tracking-[-1.5px] md:text-[56px]">Otros intereses</h2>
       <div className="mt-10 flex flex-wrap gap-3 md:gap-6">
         {homeContent.interests.map((item, index) => (
-          <span className={`rounded-full px-4 py-2 text-lg uppercase tracking-[2px] ${index === 1 ? "bg-[var(--accent)] text-[var(--on-accent)]" : "border border-white/[0.18] bg-white/[0.06]"}`} key={item}>{item}</span>
+          <span className={`rounded-full px-4 py-2 text-lg uppercase tracking-[2px] ${index === 1 ? "bg-[var(--spark)] text-[var(--on-accent)]" : "border border-white/[0.18] bg-white/[0.06]"}`} key={item}>{item}</span>
         ))}
       </div>
       <div className="mt-16 grid grid-cols-2 gap-3 lg:flex lg:items-center">

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Header } from "@/components/layout/header";
-import { OutlineButton } from "@/components/ui/button";
+import { sparkButton } from "@/components/ui/button";
 import { glass } from "@/components/ui/chip";
 import { FoldText } from "@/components/ui/fold-text";
 
@@ -30,7 +30,7 @@ export function Hero() {
 
   const pill = (
     <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.18] bg-white/[0.06] px-4 py-2 font-sans text-[13px] font-medium tracking-[2px]">
-      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--accent-light)]" />
+      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--spark)]" />
       PRODUCT DESIGNER · UX/UI
     </span>
   );
@@ -87,7 +87,7 @@ export function Hero() {
         </div>
         <div className="mt-9 flex flex-col items-start text-left normal-case">{introBlock}</div>
         <div className="mt-9">
-          <OutlineButton>Contactar</OutlineButton>
+          <a href="#contacto" className={sparkButton}>Contactar</a>
         </div>
       </div>
 
@@ -121,7 +121,7 @@ export function Hero() {
           </div>
           <div className="flex flex-col items-start gap-9">
             {introBlock}
-            <OutlineButton>Contactar</OutlineButton>
+            <a href="#contacto" className={sparkButton}>Contactar</a>
           </div>
         </div>
       </div>
