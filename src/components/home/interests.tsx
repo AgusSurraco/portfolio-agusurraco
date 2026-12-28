@@ -50,7 +50,7 @@ export function Interests() {
 
   return (
     <>
-    <Section id="intereses" ghost="03" label="03 — Otros intereses">
+    <Section id="intereses" ghost="04" label="04 — Otros intereses">
       <h2 className="mt-10 font-display text-[40px] font-extrabold leading-[1.1] tracking-[-1.5px] md:text-[56px]">Otros intereses</h2>
       <div className="mt-10 flex flex-wrap gap-3 md:gap-6">
         {homeContent.interests.map((item, index) => (

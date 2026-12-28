@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { education } from "@/content/education";
 
 export const SITE_URL = "https://portfolio-agusurraco.vercel.app";
 export const SITE_NAME = "Agustina Surraco — Product Designer";
@@ -35,6 +36,13 @@ export const personJsonLd = {
       address: { "@type": "PostalAddress", addressLocality: "Buenos Aires", addressCountry: "AR" },
       knowsAbout: ["Product Design", "UX/UI", "UX Research", "MVP", "Spec-Driven Development", "Diseño con IA"],
       sameAs: ["https://www.linkedin.com/in/agustina-surraco-uxdesigner/", "https://www.behance.net/agustinasurraco"],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Nacional de La Plata" },
+      hasCredential: education.map((item) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: item.title,
+        credentialCategory: item.category,
+        recognizedBy: { "@type": "Organization", name: item.institution },
+      })),
     },
     { "@type": "WebSite", "@id": `${SITE_URL}/#sitio`, url: SITE_URL, name: SITE_NAME, inLanguage: "es-AR", publisher: { "@id": PERSON_ID } },
   ],
