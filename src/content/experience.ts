@@ -1,0 +1,9 @@
+export type Job = { role: string; company: string; years: string; highlight: string };
+
+/** Mismos datos que el CV. Si cambia uno, hay que cambiar el otro. */
+export const experience: Job[] = [
+  { role: "Product Designer", company: "Julasoft", years: "2025 – hoy", highlight: "Pagos digitales para el turismo de El Salvador, de la investigación al MVP en 6 meses." },
+  { role: "UX/UI Designer", company: "Eldar, fintech", years: "2024 – 2025", highlight: "Design System para 5 aplicaciones de medios de pago." },
+  { role: "Senior UX / Product Designer", company: "DeVP, consultora (independiente)", years: "2022 – 2024", highlight: "Proyectos para YPF, Gobierno de Chile y Ciudad de Buenos Aires." },
+  { role: "UX Designer y Líder de Área", company: "Ministerio de Hacienda y Finanzas PBA", years: "2021 – 2025", highlight: "Lideré un equipo de diseño de 3 personas en RAFAM, el sistema financiero que usan los 135 municipios bonaerenses." },
+];

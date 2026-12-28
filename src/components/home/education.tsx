@@ -3,7 +3,7 @@ import { education } from "@/content/education";
 
 export function EducationSection() {
   return (
-    <Section id="formacion" ghost="03" label="03 — Formación">
+    <Section id="formacion" ghost="04" label="04 — Formación">
       <h2 className="mt-10 font-display text-[40px] font-extrabold leading-[1.1] tracking-[-1.5px] md:text-[56px]">Formación</h2>
       <ul className="mb-20 mt-10 border-b border-[var(--border-subtle)] md:mb-[120px]">
         {education.map((item) => (

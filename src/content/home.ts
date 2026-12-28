@@ -1,5 +1,5 @@
 export const homeContent = {
-  nav: ["Proyectos", "Workflow", "Intereses"],
+  nav: ["Proyectos", "Experiencia", "Workflow"],
   intro: "Hola! soy Neky, Product Designer especializada en UX/UI que lleva productos de la estrategia al MVP. 6 años de experiencia diseñando con criterio de negocio y ejecución visual.",
   approach: [
     ["01", "Diseño de producto (UX/UI)", "Empiezo por entender el problema: research, arquitectura y flujos. Los valido en baja y en alta, e itero con lo que aprendo."],
