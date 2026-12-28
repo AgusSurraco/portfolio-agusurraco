@@ -20,6 +20,36 @@ export function CsSolution({ solution, prototype }: { solution: CaseStudy["solut
           ))}
         </ul>
       </div>
+      <div className="mt-16 grid gap-10 md:grid-cols-[1fr_auto] md:gap-16">
+        <div>
+          <h3 className="text-[12px] uppercase tracking-[3px] text-[var(--cs-accent-light)]">{solution.compare.eyebrow}</h3>
+          <ul className="mt-6">
+            {solution.compare.rows.map((row) => (
+              <li key={row.topic} className="border-t border-[var(--border-subtle)] py-6">
+                <p className="font-display text-[20px] font-bold leading-tight">{row.topic}</p>
+                <dl className="mt-3 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-sm text-[var(--color-text-muted)]">{solution.compare.headers[0]}</dt>
+                    <dd className="mt-1 text-base leading-6 text-[var(--color-text-secondary)]">{row.before}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-sm text-[var(--cs-accent-light)]">{solution.compare.headers[1]}</dt>
+                    <dd className="mt-1 text-base leading-6">{row.after}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="grid grid-cols-2 gap-4 md:w-[400px]">
+          {solution.compare.screens.map((screen) => (
+            <figure key={screen.src}>
+              <Image src={screen.src} alt={screen.alt} width={600} height={1334} sizes="(min-width: 768px) 192px, 50vw" className="h-auto w-full rounded-[var(--radius-lg)] border border-[var(--border-subtle)]" />
+              <figcaption className="mt-3 text-sm text-[var(--color-text-secondary)]">{screen.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
       <Image
         src={solution.image.src}
         alt={solution.image.alt}

@@ -40,7 +40,19 @@ export function CsProcess({ process }: { process: CaseStudy["process"] }) {
         <Step step={ideate}>
           <div className={`${card} overflow-hidden`}>
             <p className="border-b border-[var(--border-subtle)] px-6 py-4 text-[12px] uppercase tracking-[3px] text-[var(--color-text-muted)]">{process.auditTitle}</p>
-            <div className="overflow-x-auto">
+            <ul className="md:hidden">
+              {process.audit.map((row) => (
+                <li key={row.screen} className="border-t border-[var(--border-subtle)] p-5 first:border-t-0">
+                  <div className="flex items-center justify-between gap-3">
+                    <h4 className="font-display text-[18px] font-bold">{row.screen}</h4>
+                    <AuditTag tag={row.tag} />
+                  </div>
+                  <p className="mt-3 text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">{row.description}</p>
+                  <p className="mt-2 text-[15px] leading-[1.6]">{row.diagnosis.replace(/^— /, "")}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
                 <caption className="sr-only">{process.auditTitle}</caption>
                 <thead>

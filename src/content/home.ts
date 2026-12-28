@@ -4,7 +4,7 @@ export const homeContent = {
   approach: [
     ["01", "Diseño de producto (UX/UI)", "Empiezo por entender el problema: research, arquitectura y flujos. Los valido en baja y en alta, e itero con lo que aprendo."],
     ["02", "Liderazgo y foco en negocio", "Lidero proyectos sola o en equipo, y me comunico de forma clara con stakeholders técnicos y de negocio. Sé bajar un producto complejo a un MVP: prioridad, alcance y trade-offs, para que resuelva el negocio sin perder al usuario."],
-    ["03", "6 años de comunicación visual", "Vengo de comunicación visual, así que no dependo de nadie para resolver una pieza. Eso me da un criterio que aplico en UI, presentaciones y assets — no lidero dirección de marca, pero ejecuto con nivel cuando el proyecto lo necesita."],
+    ["03", "Base en comunicación visual", "Mi formación de grado me da criterio de jerarquía y sistemas visuales. Lo aplico en interfaces, Design Systems y presentaciones, sin depender de otra persona para resolver una pieza."],
     ["04", "De diseño a código con IA", "Armé mi propio sistema de skills con IA que encadeno para trabajar más rápido: valido el contexto, estructuro el brief, testeo el flujo con usuarios sintéticos y genero el design system. Conecto Figma al código con MCP, itero sobre lo diseñado y subo los cambios a git."],
   ],
   interests: ["Lettering", "Ilustración", "Música", "Arte en general"],

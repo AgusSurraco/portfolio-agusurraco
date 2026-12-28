@@ -57,7 +57,7 @@ export function Interests() {
           <span className={`rounded-full px-4 py-2 text-lg uppercase tracking-[2px] ${index === 1 ? "bg-[var(--spark)] text-[var(--on-accent)]" : "border border-white/[0.18] bg-white/[0.06]"}`} key={item}>{item}</span>
         ))}
       </div>
-      <div className="mt-16 grid grid-cols-2 gap-3 lg:flex lg:items-center">
+      <div className="mt-10 grid grid-cols-2 gap-3 lg:flex lg:items-center">
         {gallery.map((image, index) => (
           <button
             type="button"
@@ -65,17 +65,17 @@ export function Interests() {
             ref={(el) => { triggerRefs.current[index] = el; }}
             onClick={() => openAt(index)}
             aria-label={`Ampliar imagen: ${image.alt}`}
-            className="group aspect-[230/410] w-full overflow-hidden rounded-[var(--radius-lg)] lg:h-[410px] lg:w-[230px]"
+            className="group aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-lg)] lg:h-[290px] lg:w-[230px]"
           >
-            <Image src={image.src} alt={image.alt} width={230} height={410} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] lg:h-[410px] lg:w-[230px]" />
+            <Image src={image.src} alt={image.alt} width={230} height={410} className="h-full w-full object-cover object-top transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]" />
           </button>
         ))}
       </div>
-      <figure className="mb-20 mt-20 flex flex-col gap-6 md:mb-[120px] md:flex-row md:gap-8">
+      <figure className="mb-20 mt-12 flex flex-col gap-6 md:mb-[120px] md:flex-row md:gap-8">
         <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--accent)] font-display text-[48px] font-extrabold leading-none text-[var(--on-accent)]">&ldquo;</span>
         <div>
-          <blockquote className="font-sans text-[32px] font-light leading-[1.25] tracking-[-.5px] md:text-[48px] md:tracking-[-1px]">Encuentro en el dibujo y lettering un espacio de exploración y expresión.</blockquote>
-          <p className="mt-8 border-l-2 border-[var(--accent-light)] pl-8 text-xl leading-[26px] text-white/70 md:text-2xl">Trabajo con formas y trazos como una manera de soltar lo racional y conectar con lo visual.</p>
+          <blockquote className="font-sans text-[24px] font-light leading-[1.3] tracking-[-.5px] md:text-[32px]">Encuentro en el dibujo y lettering un espacio de exploración y expresión.</blockquote>
+          <p className="mt-4 text-lg leading-[26px] text-white/70">Trabajo con formas y trazos como una manera de soltar lo racional y conectar con lo visual.</p>
         </div>
       </figure>
     </Section>

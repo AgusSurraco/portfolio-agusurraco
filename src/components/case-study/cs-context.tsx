@@ -11,7 +11,7 @@ export function CsContext({ context }: { context: CaseStudy["context"] }) {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="col-span-2 rounded-[var(--radius-xl)] bg-[var(--cs-accent)] p-6 md:p-8">
-            <p className="font-sans text-[44px] font-bold leading-none tracking-[-1.5px] md:text-[64px]">{context.bigCard.title}</p>
+            <p className="font-sans text-[44px] font-bold leading-none tracking-[-1.5px] md:text-[56px]">{context.bigCard.title}</p>
             <p className="mt-4 text-base text-white/75">{context.bigCard.body}</p>
           </div>
           {context.cards.map((card) => (
