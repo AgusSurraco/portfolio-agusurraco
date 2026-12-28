@@ -242,7 +242,7 @@ export async function createPosScene(canvas: HTMLCanvasElement, options: { accen
     olds.forEach((o, i) => {
       const side = i ? 1 : -1;
       const enter = ease(t, 2.04 + i * 0.07, 2.34 + i * 0.07), join = ease(t, 2.54, 2.78);
-      o.mesh.position.set(mix(mix(side * 2.4, side * 0.66, enter), 0, join), mix(side * -0.2, SCREEN_Y, join), mix(0.95 + i * 0.16, SCREEN_Z + 0.03 + i * 0.02, join));
+      o.mesh.position.set(mix(mix(side * 0.95, side * 0.66, enter), 0, join), mix(mix(-1.7, side * -0.2, enter), SCREEN_Y, join), mix(0.95 + i * 0.16, SCREEN_Z + 0.03 + i * 0.02, join));
       o.mesh.rotation.set(0, mix(side * -0.5, 0, Math.max(enter * 0.72, join)), mix(side * -0.07, 0, join));
       o.mesh.scale.setScalar(mix(1, SCREEN_W / 0.96, join));
       o.fade(ease(t, 2.04 + i * 0.07, 2.16 + i * 0.07) * (1 - ease(t, 2.7, 2.82)));

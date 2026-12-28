@@ -37,7 +37,7 @@ export default async function CaseStudyPage({ params }: Params) {
   return (
     <main className="theme-postsmart">
       <JsonLd data={caseJsonLd({ name: "PostSmart", description: study.meta.description, path: `/proyectos/${study.slug}`, image: `/images/og/${study.slug}.jpg`, keywords: ["Product Design", "UX/UI", "Rediseño", "Punto de venta", "Pagos"] })} />
-      <CaseNav nav={study.nav} />
+      <CaseNav nav={study.nav} wideRail />
       <CsHero hero={study.hero} />
       <CsContext context={study.context} />
       <CsProblem problem={study.problem} />
