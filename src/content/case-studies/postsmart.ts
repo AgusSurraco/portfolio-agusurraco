@@ -26,8 +26,8 @@ export const postsmart = {
     subtitle: "Rediseño del flujo de cobro de PostSmart, la app de Posnet para comercios que cobran bajo presión.",
     image: { src: "/images/postsmart/hero-pos.png", alt: "Terminal de cobro azul con la pantalla inicial rediseñada de PostSmart: acciones Cobrar, Consultas y Anular", width: 1061, height: 1377 },
     chips: [
-      { value: "4.8/5", label: "satisfacción en pruebas" },
-      { value: "−30%", label: "tiempo de cobro en pruebas" },
+      { value: "2 → 1", label: "confirmaciones por cobro" },
+      { value: "1 pantalla", label: "para cargar todos los datos" },
     ],
     meta: [
       { label: "Rol", value: "Product Designer, de punta a punta" },
@@ -68,7 +68,7 @@ export const postsmart = {
     steps: [
       { number: "01", eyebrow: "PASO 1", title: "Empatizar y definir", tag: "Investigación", body: "Entrevistas con comerciantes y emprendedores para mapear sus motivaciones, preocupaciones, objetivos y contexto de uso — la base para sintetizar el problema en preguntas concretas de diseño (HMW)." },
       { number: "02", eyebrow: "PASO 2", title: "Idear y prototipar", tag: "Prototipado", body: "El mapeo del flujo original reveló hasta 6 pantallas secuenciales para completar un solo cobro — incluyendo un paso de \"confirmar monto\" redundante con el de ingreso, sin edición inline. Prototipé una versión que carga monto, tarjeta y cuotas en una sola pantalla, deja una única confirmación y reemplaza degradés y sombras por una interfaz plana de alto contraste." },
-      { number: "03", eyebrow: "PASO 3", title: "Testear y validar", tag: "Validación", body: "Testeo de tareas con comerciantes reales, comparando el flujo rediseñado contra el original: tiempo para completar un cobro, errores de carga de datos y una encuesta de satisfacción post-uso. Los resultados (30% menos tiempo, 25% menos errores, 4.8/5 de satisfacción) indican que fusionar los pasos redundantes reduce la fricción sin perder precisión." },
+      { number: "03", eyebrow: "PASO 3", title: "Evaluar y planear la prueba", tag: "Evaluación", body: "Comparé el flujo rediseñado contra el original, pantalla por pantalla: qué confirmaciones se eliminan, dónde se corrige un dato y qué queda a la vista. El próximo paso es probarlo con comerciantes, y así lo mediría." },
     ] as ProcessStep[],
     images: [
       { src: "/images/postsmart/proceso-1.png", alt: "Referencia analizada: lector de tarjetas Mercado Pago Point", width: 466, height: 350, title: "Mercado Pago Point", body: "Ordena el cobro en una secuencia simple: monto, medio de pago y tarjeta. Las cuotas aparecen solo si se paga con crédito. Refuerza la idea de pedir cada dato una sola vez." },
@@ -83,9 +83,9 @@ export const postsmart = {
       { screen: "Confirmar tarjeta", tag: "REDUNDANTE", description: "Confirmación de los últimos 4 dígitos, separada del tap que ya validó la tarjeta.", diagnosis: "— Otra pantalla de más para un dato que el sistema ya conoce." },
     ] as AuditRow[],
     testCards: [
-      { title: "Metodología Nielsen", body: "Testeé con 5 usuarios individuales, evaluando 6 tareas concretas a resolver en los wireframes." },
-      { title: "Resultado: tareas", body: "3 de 5 usuarios completaron las 6 tareas sin ayuda; el resto necesitó una sola aclaración." },
-      { title: "Resultado: éxito general", body: "El 100% de los usuarios completó más del 75% de las tareas propuestas." },
+      { title: "Con quién", body: "5 comerciantes por ronda, siguiendo a Nielsen, incluidos perfiles con baja familiaridad digital." },
+      { title: "Qué tareas", body: "Cobrar con tarjeta, corregir un monto, anular una operación y encontrar las ventas del día." },
+      { title: "Qué mediría", body: "Tiempo por cobro, errores al cargar datos y tareas completadas sin ayuda, en los dos flujos." },
     ] as CaseStudyCard[],
   },
   solution: {
@@ -135,18 +135,18 @@ export const postsmart = {
   results: {
     label: "05 — Resultado",
     stats: [
-      { value: "30%", label: "Menos tiempo de cobro", detail: "en pruebas, contra el flujo original" },
-      { value: "25%", label: "Menos errores", detail: "al cargar datos, en pruebas" },
-      { value: "3 de 5", label: "Sin ayuda", detail: "usuarios completaron las 6 tareas" },
-      { value: "4.8/5", label: "Satisfacción de usuarios", detail: "encuesta después de la prueba" },
+      { value: "2 → 1", label: "Confirmaciones", detail: "por cada cobro, contra el flujo original" },
+      { value: "1", label: "Pantalla de carga", detail: "para monto, tarjeta y cuotas" },
+      { value: "3", label: "Acciones en el inicio", detail: "Cobrar, Consultas y Anular" },
+      { value: "0", label: "Menús para ver ventas", detail: "las de hoy están en el inicio" },
     ] as Stat[],
     eyebrow: "Aprendizajes clave",
     title: "Simplificar no es sacar funciones, es ordenar prioridades",
-    paragraph: "El aprendizaje más significativo fue confirmar que un diseño minimalista, con menos confirmaciones y jerarquía clara, reduce más la fricción que agregar funcionalidades nuevas.",
+    paragraph: "Mi mayor aprendizaje fue revisar qué sobra antes de agregar funciones: el flujo original pedía confirmar datos que el sistema ya tenía. Sacar esa repetición ordenó todo lo demás.",
     learnings: [
       { title: "Investigación con usuarios reales", body: "Entrevistas con comerciantes y emprendedores antes de definir el MVP." },
-      { title: "Foco en accesibilidad digital", body: "Validación del flujo simplificado con usuarios de baja familiaridad digital." },
-      { title: "Lo que mediría después", body: "Tiempo de cobro y errores en uso real, con más comercios y en horas pico." },
+      { title: "Foco en accesibilidad digital", body: "Alto contraste, jerarquía clara y pocas opciones, pensando en usuarios con baja familiaridad digital." },
+      { title: "Lo que mediría después", body: "Tiempo de cobro y errores, primero en pruebas con comerciantes y después en horas pico." },
     ] as CaseStudyCard[],
   },
 };
