@@ -30,7 +30,7 @@ export const postsmart = {
       { value: "−30%", label: "tiempo de cobro en pruebas" },
     ],
     meta: [
-      { label: "Rol", value: "Diseñadora UX/UI" },
+      { label: "Rol", value: "Product Designer, de punta a punta" },
       { label: "Cliente", value: "Posnet" },
       { label: "Año", value: "2025" },
       { label: "Duración", value: "1 Mes" },
@@ -71,8 +71,8 @@ export const postsmart = {
       { number: "03", eyebrow: "PASO 3", title: "Testear y validar", tag: "Validación", body: "Testeo de tareas con comerciantes reales, comparando el flujo rediseñado contra el original: tiempo para completar un cobro, errores de carga de datos y una encuesta de satisfacción post-uso. Los resultados (30% menos tiempo, 25% menos errores, 4.8/5 de satisfacción) indican que fusionar los pasos redundantes reduce la fricción sin perder precisión." },
     ] as ProcessStep[],
     images: [
-      { src: "/images/postsmart/proceso-1.png", alt: "Referencia analizada: lector de tarjetas Mercado Pago Point", width: 466, height: 350 },
-      { src: "/images/postsmart/proceso-2.png", alt: "Referencia analizada: logo de Fiserv", width: 466, height: 350 },
+      { src: "/images/postsmart/proceso-1.png", alt: "Referencia analizada: lector de tarjetas Mercado Pago Point", width: 466, height: 350, title: "Mercado Pago Point", body: "Ordena el cobro en una secuencia simple: monto, medio de pago y tarjeta. Las cuotas aparecen solo si se paga con crédito. Refuerza la idea de pedir cada dato una sola vez." },
+      { src: "/images/postsmart/proceso-2.png", alt: "Referencia analizada: logo de Fiserv", width: 466, height: 350, title: "Fiserv", body: "En su cobro con QR, los datos de la venta se cargan en la terminal y la factura es opcional. Refuerza la idea de separar lo obligatorio de lo que puede esperar." },
     ],
     auditTitle: "AUDITORÍA DEL FLUJO ORIGINAL · COBRO",
     auditHeaders: ["Pantalla", "Tag", "Descripción", "Diagnóstico"],

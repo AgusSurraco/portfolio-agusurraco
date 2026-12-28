@@ -32,7 +32,13 @@ export function CsProcess({ process }: { process: CaseStudy["process"] }) {
         <Step step={empathize}>
           <div className="grid gap-4 sm:grid-cols-2">
             {process.images.map((img) => (
-              <Image key={img.src} src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 472px, (min-width: 640px) 50vw, 100vw" className="h-auto w-full rounded-[var(--radius-xl)]" />
+              <figure key={img.src}>
+                <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 472px, (min-width: 640px) 50vw, 100vw" className="h-auto w-full rounded-[var(--radius-xl)]" />
+                <figcaption className="mt-4">
+                  <h4 className="font-display text-[20px] font-bold leading-tight">{img.title}</h4>
+                  <p className="mt-2 text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">{img.body}</p>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </Step>
