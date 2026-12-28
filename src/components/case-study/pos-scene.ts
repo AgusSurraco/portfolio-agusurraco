@@ -157,7 +157,7 @@ export async function createPosScene(canvas: HTMLCanvasElement, options: { accen
 
   // Paso 3: las dos confirmaciones de antes
   const olds = (["vieja-monto", "vieja-tarjeta"] as const).map((name, i) => {
-    const p = plate(tex[name], 0.96, 1.104, 0.07, 0.016);
+    const p = plate(tex[name], 0.96, 0.96 * [583, 462][i] / 600, 0.07, 0.016);
     p.mesh.renderOrder = 12 + i;
     world.add(p.mesh);
     return p;

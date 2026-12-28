@@ -7,7 +7,7 @@ export const postsmart = {
   slug: "postsmart",
   meta: {
     title: "PostSmart: rediseño UX/UI para cobros | Agustina Surraco",
-    description: "Caso de estudio UX/UI: rediseño del flujo de cobro de PostSmart, la app de Posnet para comercios que cobran bajo presión.",
+    description: "Caso de estudio UX/UI: rediseño propio del flujo de cobro de PostSmart, la app de Posnet para comercios que cobran bajo presión.",
   },
   nav: {
     label: "Secciones del caso",
@@ -23,7 +23,7 @@ export const postsmart = {
     pill: "CASO DE ESTUDIO · FINTECH / POS",
     titleLine1: "Una sola confirmación,",
     titleLine2: "y a cobrar.",
-    subtitle: "Rediseño del flujo de cobro de PostSmart, la app de Posnet para comercios que cobran bajo presión.",
+    subtitle: "Rediseño propio del flujo de cobro de PostSmart, la app de Posnet para comercios que cobran bajo presión.",
     image: { src: "/images/postsmart/hero-pos.png", alt: "Terminal de cobro azul con la pantalla inicial rediseñada de PostSmart: acciones Cobrar, Consultas y Anular", width: 1061, height: 1377 },
     chips: [
       { value: "2 → 1", label: "confirmaciones por cobro" },
@@ -31,7 +31,7 @@ export const postsmart = {
     ],
     meta: [
       { label: "Rol", value: "Product Designer, de punta a punta" },
-      { label: "Cliente", value: "Posnet" },
+      { label: "Producto", value: "Posnet, rediseño propio" },
       { label: "Año", value: "2025" },
       { label: "Duración", value: "1 Mes" },
       { label: "Herramientas", value: "Claude - Figma Make - Illustrator - Photoshop" },
@@ -41,7 +41,7 @@ export const postsmart = {
     label: "01 — Contexto",
     title: "El punto de partida",
     paragraphs: [
-      "El equipo detectó un aumento sostenido de consultas de soporte vinculadas a errores de cobro y demoras en el mostrador — una señal de que algo en la experiencia no estaba funcionando.",
+      "Trabajé para Posnet y conocí el producto por dentro. Aumentaban las consultas de soporte por errores de cobro y demoras en el mostrador: algo en la experiencia no estaba funcionando. Las mejoras no llegaron a implementarse, así que hice el rediseño por mi cuenta.",
       "Esa señal fue el punto de partida para investigar de fondo: el sistema no permitía cobrar rápido ni gestionar ventas y reportes con facilidad, generando errores y frustración, sobre todo en picos de demanda o sin experiencia digital previa.",
     ],
     bigCard: { title: "Comerciantes", body: "Perfil de usuario más afectado por la fricción de cobro" },
@@ -118,7 +118,7 @@ export const postsmart = {
       ],
       screens: [
         { src: "/images/postsmart/despues-carga.webp", alt: "Pantalla Cobrar rediseñada: monto, número de tarjeta y cuotas en un solo lugar, con el botón Continuar abajo", caption: "Una sola carga" },
-        { src: "/images/postsmart/despues-confirmacion.webp", alt: "Pantalla Confirmá tu operación: monto total, tarjeta terminada en 1234, 1 pago y medio de pago Contactless", caption: "Una sola confirmación" },
+        { src: "/images/postsmart/despues-confirmacion-unica.webp", alt: "Pantalla Confirmá tu operación: monto total, tarjeta terminada en 1234, 1 pago y medio de pago Contactless", caption: "Una sola confirmación" },
       ],
     },
     image: { src: "/images/postsmart/solucion.png", alt: "Dos terminales con PostSmart rediseñado: pantalla de pago aprobado y pantalla inicial con Cobrar, Consultas, Anular y resumen de ventas", width: 1860, height: 1240 },
