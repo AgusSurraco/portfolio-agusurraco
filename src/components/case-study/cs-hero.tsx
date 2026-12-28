@@ -36,8 +36,8 @@ export function CsHero({ hero }: { hero: CaseStudy["hero"] }) {
                 {hero.pill}
               </span>
             </div>
-            <h1 className="mt-8 font-display text-[clamp(48px,6.2vw,88px)] font-extrabold leading-[1.02] tracking-[-3.5px]">
-              <span className="block whitespace-nowrap">{hero.titleLine1}</span>
+            <h1 className="mt-8 font-display text-[clamp(44px,6vw,84px)] font-extrabold leading-[1.02] tracking-[-3.5px]">
+              <span className="block max-w-[600px] text-balance">{hero.titleLine1}</span>
               <span className="block whitespace-nowrap text-[var(--cs-accent-light)]">{hero.titleLine2}</span>
             </h1>
             <p className="mt-6 max-w-[480px] font-sans text-[20px] font-light leading-[1.5] text-white/65">{hero.subtitle}</p>
@@ -55,7 +55,7 @@ export function CsHero({ hero }: { hero: CaseStudy["hero"] }) {
               className="relative h-auto w-full drop-shadow-[0_40px_60px_rgb(0_0_0_/_50%)]"
             />
             <Chip {...hero.chips[0]} className="hidden md:absolute md:-left-16 md:top-12 md:block" />
-            <Chip {...hero.chips[1]} className="hidden md:absolute md:-right-10 md:bottom-16 md:block" />
+            <Chip {...hero.chips[1]} className="hidden md:absolute md:right-0 md:bottom-16 lg:-right-10 md:block" />
           </div>
 
           <div className="flex flex-col gap-3 md:hidden">

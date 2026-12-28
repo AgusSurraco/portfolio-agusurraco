@@ -21,8 +21,8 @@ export const postsmart = {
   },
   hero: {
     pill: "CASO DE ESTUDIO · FINTECH / POS",
-    titleLine1: "Menos pasos,",
-    titleLine2: "más cobros.",
+    titleLine1: "Una sola confirmación,",
+    titleLine2: "y a cobrar.",
     subtitle: "Rediseño del flujo de cobro de PostSmart, la app de Posnet para comercios que cobran bajo presión.",
     image: { src: "/images/postsmart/hero-pos.png", alt: "Terminal de cobro azul con la pantalla inicial rediseñada de PostSmart: acciones Cobrar, Consultas y Anular", width: 1061, height: 1377 },
     chips: [
@@ -62,7 +62,7 @@ export const postsmart = {
     ] as CaseStudyCard[],
     image: { src: "/images/postsmart/flujo-original.png", alt: "Flujo de cobro original: pantallas secuenciales de inicio, ingresar monto y cuotas, confirmar monto, confirmar número de tarjeta y autorización", width: 1920, height: 1220 },
   },
-  marquee: ["Menos pasos", "Más cobros", "Menos errores", "Más claridad"],
+  marquee: ["Una sola carga", "Una confirmación", "Menos errores", "Más claridad"],
   process: {
     label: "03 — Proceso",
     steps: [
@@ -142,7 +142,7 @@ export const postsmart = {
     ] as Stat[],
     eyebrow: "Aprendizajes clave",
     title: "Simplificar no es sacar funciones, es ordenar prioridades",
-    paragraph: "El aprendizaje más significativo fue confirmar que un diseño minimalista, con menos pasos y jerarquía clara, reduce más la fricción que agregar funcionalidades nuevas.",
+    paragraph: "El aprendizaje más significativo fue confirmar que un diseño minimalista, con menos confirmaciones y jerarquía clara, reduce más la fricción que agregar funcionalidades nuevas.",
     learnings: [
       { title: "Investigación con usuarios reales", body: "Entrevistas con comerciantes y emprendedores antes de definir el MVP." },
       { title: "Foco en accesibilidad digital", body: "Validación del flujo simplificado con usuarios de baja familiaridad digital." },
