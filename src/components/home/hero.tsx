@@ -6,7 +6,7 @@ import { FoldText } from "@/components/ui/fold-text";
 
 const meta = [
   { label: "Experiencia", value: "6 años" },
-  { label: "Hoy en uso", value: "App de inspecciones, El Salvador" },
+  { label: "Hoy en uso", value: "Inspecciones, El Salvador\nTurnos, Ciudad de Buenos Aires" },
   { label: "Liderazgo", value: "Equipos en Julasoft, DeVP y Economía PBA" },
   { label: "Base", value: "Buenos Aires" },
 ];
@@ -138,7 +138,7 @@ export function Hero() {
           {meta.map((item) => (
             <div key={item.label}>
               <dt className="text-[11px] uppercase tracking-[2px] text-[var(--color-text-muted)]">{item.label}</dt>
-              <dd className="mt-1 text-sm text-white/90">{item.value}</dd>
+              <dd className="mt-1 whitespace-pre-line text-sm text-white/90">{item.value}</dd>
             </div>
           ))}
         </dl>

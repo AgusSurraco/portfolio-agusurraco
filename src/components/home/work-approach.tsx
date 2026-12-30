@@ -37,7 +37,7 @@ export function WorkApproach() {
               <h3 className="mt-4 text-[22px] leading-tight lg:text-[26px]">{title}</h3>
               <div className={`my-4 h-0.5 w-[40px] ${c.divider}`} />
               <p className={`max-w-[390px] text-[18px] leading-[28px] tracking-[-.18px] ${c.body}`}>{body}</p>
-              {link && <a href={link.href} className="mt-auto inline-flex min-h-[44px] items-center pt-2 text-base font-medium text-[var(--accent-light)] underline underline-offset-4 outline-none hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-light)]">{link.label}</a>}
+              {link && <a href={link.href} className="mt-auto inline-flex min-h-[44px] items-center pt-2 text-base font-medium text-[var(--accent-light)]! underline! underline-offset-4 outline-none hover:text-white! focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-light)]">{link.label}</a>}
             </RevealArticle>
           );
         })}

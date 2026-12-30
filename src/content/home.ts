@@ -1,7 +1,7 @@
 export const homeContent = {
   nav: ["Proyectos", "Experiencia", "Workflow"],
   intro: "Hola! soy Neky, Product Designer especializada en UX/UI que lleva productos de la estrategia al MVP. 6 años de experiencia diseñando con criterio de negocio y ejecución visual.",
-  clients: ["YPF", "Ministerio de Turismo de El Salvador", "Gobierno de Chile", "Ciudad de Buenos Aires", "Eldar", "Ministerio de Economía de la Provincia de Buenos Aires"],
+  clients: ["YPF", "Ministerio de Turismo de El Salvador", "Gobierno de Chile", "Ciudad de Buenos Aires", "Eldar", "Shifta", "Ministerio de Economía de la Provincia de Buenos Aires"],
   approach: [
     { number: "01", title: "Diseño de producto (UX/UI)", body: "Primero entiendo el problema. Después diseño, valido y ajusto.", link: { label: "Ver en Duty", href: "/proyectos/ypf-refineria#proceso" } },
     { number: "02", title: "Liderazgo y foco en negocio", body: "Lidero equipos y bajo productos complejos a un MVP.", link: { label: "Ver en Inspecciones", href: "/proyectos/inspecciones-rnt" } },
