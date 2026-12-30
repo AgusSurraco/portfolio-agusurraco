@@ -194,7 +194,7 @@ figcaption{font-size:14px;color:var(--t3);margin-top:14px}
 .ob{opacity:0;transform:scale(.3) rotate(-14deg);transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s var(--reb),opacity .15s}
 [data-b="0"] .o0,[data-b="1"] .o1,[data-b="2"] .o2,[data-b="3"] .o3,[data-b="4"] .o4,[data-h=c] .ok,[data-h=f] .ok{opacity:1;transform:none}
 [data-h=c] .ok,[data-h=f] .ok{transition-delay:.45s}
-.fir{stroke-dasharray:1;stroke-dashoffset:1}[data-b="4"][data-h=c] .fir{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-in-out .2s}
+.fir{stroke-dasharray:1 2;stroke-dashoffset:1.1}[data-b="4"][data-h=c] .fir{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-in-out .2s}
 .sel{transform-box:fill-box;transform-origin:50% 50%;transition:transform .5s var(--reb)}[data-h=p] .sel{transform:scale(1.05)}[data-h=c] .sel,[data-h=f] .sel{transform:scale(.96)}
 .ca,.cp{transition:transform .6s var(--reb)}.ca{transform:translate(136px,454px)}.cp{transform:translate(500px,454px)}
 [data-h=a] .ca,[data-h=c] .ca,[data-h=f] .ca{transform:translate(276px,430px)}[data-h=p] .cp,[data-b="4"][data-h=c] .cp{transform:translate(340px,420px)}[data-b="4"][data-h=c] .ca{transform:translate(136px,454px)}
