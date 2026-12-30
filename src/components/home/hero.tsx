@@ -7,7 +7,7 @@ import { FoldText } from "@/components/ui/fold-text";
 const meta = [
   { label: "Experiencia", value: "6 años" },
   { label: "Hoy en uso", value: "App de inspecciones, El Salvador" },
-  { label: "Liderazgo", value: "Equipo de diseño de 3 personas" },
+  { label: "Liderazgo", value: "Equipos en Julasoft, DeVP y Economía PBA" },
   { label: "Base", value: "Buenos Aires" },
 ];
 
