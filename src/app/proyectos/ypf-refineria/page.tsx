@@ -1,7 +1,7 @@
 import { CaseNav } from "@/components/case-study/case-nav";
 import { CsMarquee } from "@/components/case-study/cs-marquee";
 import { ChapterBar } from "@/components/case-study/duty/chapter-bar";
-import { DutyContext, DutyHero, DutyNextCase, DutyProblem, DutyProcess, DutyResults, DutyScene, DutySolution } from "@/components/case-study/duty/duty-sections";
+import { DutyContext, DutyHero, DutyNextCase, DutyProblem, DutyProcess, DutyResults, DutySolution } from "@/components/case-study/duty/duty-sections";
 import { Footer } from "@/components/layout/footer";
 import { duty } from "@/content/case-studies/duty";
 import { JsonLd, buildMetadata, caseJsonLd } from "@/lib/seo";
@@ -19,7 +19,6 @@ export default function DutyCasePage() {
       <ChapterBar label="Capítulos" items={duty.nav.items} />
       <DutyHero />
       <DutyContext />
-      <DutyScene />
       <DutyProblem />
       <CsMarquee words={duty.marquee} />
       <DutyProcess />
