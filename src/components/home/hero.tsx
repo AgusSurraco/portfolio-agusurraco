@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Header } from "@/components/layout/header";
-import { brutalistButton, sparkButton } from "@/components/ui/button";
+import { sparkButton } from "@/components/ui/button";
 import { glass } from "@/components/ui/chip";
 import { FoldText } from "@/components/ui/fold-text";
 
@@ -19,20 +19,16 @@ export function Hero() {
       </div>
       <div className="font-display text-[32px] font-light leading-[38px] tracking-[-1.4px] text-white/75 md:w-[609px] md:text-[40px] md:leading-[47px] md:tracking-[-1.75px]">
         <p>
-          Hola! soy <span className="font-semibold text-[var(--accent-light)]">Neky,</span>{" "}
-          <span className="font-sans font-semibold text-white/92">Product Designer especializada en UX/UI</span>{" "}
-          que lleva productos de la estrategia al MVP.
+          Hola, soy <span className="font-semibold text-[var(--accent-light)]">Neky,</span>{" "}
+          <span className="font-sans font-semibold text-white/92">Product Designer.</span>{" "}
+          Convierto problemas complejos en productos simples, de la investigación al código.
         </p>
-        <p className="font-sans font-light">Lideré el equipo de diseño de un sistema que usan 135 municipios.</p>
       </div>
     </div>
   );
 
   const actions = (
-    <div className="flex flex-wrap justify-center gap-5">
-      <a href="#proyectos" className={sparkButton}>Ver proyectos</a>
-      <a href="#contacto" className={`${brutalistButton} uppercase`}>Contactar</a>
-    </div>
+    <a href="#proyectos" className={sparkButton}>Ver proyectos</a>
   );
 
   const pillClass = "inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.18] bg-white/[0.06] px-4 py-2 font-sans text-[12px] font-medium uppercase tracking-[1px] sm:text-[13px] sm:tracking-[2px]";
