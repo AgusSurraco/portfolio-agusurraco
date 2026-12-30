@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Section, card } from "@/components/ui/section";
 import type { CaseStudy } from "@/content/case-studies/postsmart";
 
@@ -18,23 +17,14 @@ export function CsProblem({ problem }: { problem: CaseStudy["problem"] }) {
       <hr className="my-12 border-0 border-t border-[var(--border-subtle)] md:my-16" />
 
       <ul className="grid gap-4 md:grid-cols-3">
-        {problem.cards.map((card, i) => (
-          <li key={card.title} className={`flex h-full flex-col p-6 ${i === 0 ? "rounded-[var(--radius-xl)] bg-[var(--cs-accent)]" : card}`}>
+        {problem.cards.map((item, i) => (
+          <li key={item.title} className={`flex h-full flex-col p-6 ${i === 0 ? "rounded-[var(--radius-xl)] bg-[var(--cs-accent)]" : card}`}>
             <span className={`font-display text-[20px] font-extrabold ${i === 0 ? "text-white/75" : "text-[var(--cs-accent-light)]"}`}>{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-6 font-display text-[22px] font-bold leading-tight">{card.title}</h3>
-            <p className={`mt-3 text-[15px] leading-[1.6] ${i === 0 ? "text-white/75" : "text-[var(--color-text-secondary)]"}`}>{card.body}</p>
+            <h3 className="mt-6 font-display text-[22px] font-bold leading-tight">{item.title}</h3>
+            <p className={`mt-3 text-[15px] leading-[1.6] ${i === 0 ? "text-white/75" : "text-[var(--color-text-secondary)]"}`}>{item.body}</p>
           </li>
         ))}
       </ul>
-
-      <Image
-        src={problem.image.src}
-        alt={problem.image.alt}
-        width={problem.image.width}
-        height={problem.image.height}
-        sizes="(min-width: 1024px) 960px, 100vw"
-        className="mt-12 h-auto w-full rounded-[var(--radius-xl)] border border-[var(--border-subtle)]"
-      />
     </Section>
   );
 }

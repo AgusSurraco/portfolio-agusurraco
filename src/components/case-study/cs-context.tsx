@@ -14,10 +14,10 @@ export function CsContext({ context }: { context: CaseStudy["context"] }) {
             <p className="font-sans text-[44px] font-bold leading-none tracking-[-1.5px] md:text-[56px]">{context.bigCard.title}</p>
             <p className="mt-4 text-base text-white/75">{context.bigCard.body}</p>
           </div>
-          {context.cards.map((card) => (
-            <div key={card.title} className={`${card} p-5 md:p-6`}>
-              <p className="font-display text-[20px] font-bold leading-tight md:text-[24px]">{card.title}</p>
-              <p className="mt-2 text-sm text-[var(--color-text-secondary)]">{card.body}</p>
+          {context.cards.map((item) => (
+            <div key={item.title} className={`${card} p-5 md:p-6`}>
+              <p className="font-display text-[20px] font-bold leading-tight md:text-[24px]">{item.title}</p>
+              <p className="mt-2 text-sm text-[var(--color-text-secondary)]">{item.body}</p>
             </div>
           ))}
         </div>

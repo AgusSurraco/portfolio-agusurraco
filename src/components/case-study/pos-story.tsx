@@ -7,7 +7,7 @@ import type { CaseStudy } from "@/content/case-studies/postsmart";
 type Status = "loading" | "ready" | "failed";
 const backdrop = "radial-gradient(circle at var(--glow), color-mix(in srgb, var(--cs-accent-mid) 48%, var(--color-bg-base)), color-mix(in srgb, var(--cs-accent) 14%, var(--color-bg-base)) 45%, var(--color-bg-base) 75%)";
 
-/** Cobro contado en 3D: la persona baja por la página y el posnet avanza por los cuatro pasos. */
+/** Cobro contado en 3D: la persona baja por la página y la terminal avanza por los cuatro pasos. */
 export function PosStory({ story }: { story: CaseStudy["solution"]["story"] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);

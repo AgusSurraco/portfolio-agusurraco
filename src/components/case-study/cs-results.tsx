@@ -1,5 +1,4 @@
 import { PrototypeButton } from "@/components/case-study/prototype-button";
-import { brutalistButtonAlt } from "@/components/ui/button";
 import { Section, card } from "@/components/ui/section";
 import type { CaseStudy } from "@/content/case-studies/postsmart";
 
@@ -24,17 +23,16 @@ export function CsResults({ results, prototype }: { results: CaseStudy["results"
           <div className="mt-10">
             <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
               <PrototypeButton href={prototype.href} label={prototype.label} className="w-full sm:w-auto" />
-              <a href={prototype.behanceHref} target="_blank" rel="noopener noreferrer" className={`${brutalistButtonAlt} w-full bg-transparent sm:w-auto`}>{prototype.behanceLabel}</a>
             </div>
             <p className="mt-5 text-sm text-[var(--color-text-muted)]">{prototype.caption}</p>
           </div>
         </div>
         <ul className="flex flex-col gap-3">
-          {results.learnings.map((card) => (
-            <li key={card.title} className={`${card} relative overflow-hidden py-5 pl-8 pr-6`}>
+          {results.learnings.map((item) => (
+            <li key={item.title} className={`${card} relative overflow-hidden py-5 pl-8 pr-6`}>
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-[var(--cs-accent-mid)]" />
-              <h4 className="font-display text-[19px] font-bold leading-tight">{card.title}</h4>
-              <p className="mt-2 text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">{card.body}</p>
+              <h4 className="font-display text-[19px] font-bold leading-tight">{item.title}</h4>
+              <p className="mt-2 text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">{item.body}</p>
             </li>
           ))}
         </ul>
