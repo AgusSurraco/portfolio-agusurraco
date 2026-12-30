@@ -13,7 +13,7 @@ export function ExperienceSection() {
               <p className="mt-1 text-base leading-6 text-white/70">{job.role}</p>
             </div>
             <p className="text-[18px] leading-[26px] text-white/90">{job.highlight}</p>
-            <p className="text-base leading-6 text-white/70 md:w-[104px] md:text-right">{job.years}</p>
+            <p className={`text-base leading-6 md:w-[104px] md:text-right ${job.years.endsWith("hoy") ? "font-semibold text-[var(--spark)]" : "text-white/70"}`}>{job.years}</p>
           </li>
         ))}
       </ul>

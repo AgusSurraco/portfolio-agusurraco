@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { homeContent } from "@/content/home";
 import { Section, card } from "@/components/ui/section";
 
-const accentCard = "rounded-[var(--radius-xl)] bg-[var(--accent)] text-[var(--on-accent)]";
-const normal = { box: card, num: "text-[var(--accent-light)]", divider: "bg-[var(--accent-light)]", body: "text-white/70" };
+const accentCard = "rounded-[var(--radius-xl)] bg-[var(--spark)] text-[var(--color-bg-base)]";
+const normal = { box: card, num: "text-[var(--spark)]", divider: "bg-[var(--spark)]", body: "text-white/70" };
 const highlighted = { box: accentCard, num: "text-[color-mix(in_srgb,var(--on-accent)_60%,transparent)]", divider: "bg-[var(--on-accent)]", body: "text-[var(--on-accent)]" };
 
 function RevealArticle({ index, className, children }: { index: number; className: string; children: ReactNode }) {
@@ -37,7 +37,7 @@ export function WorkApproach() {
               <h3 className="mt-4 text-[22px] leading-tight lg:text-[26px]">{title}</h3>
               <div className={`my-4 h-0.5 w-[40px] ${c.divider}`} />
               <p className={`max-w-[390px] text-[18px] leading-[28px] tracking-[-.18px] ${c.body}`}>{body}</p>
-              {link && <a href={link.href} className="mt-auto inline-flex min-h-[44px] items-center pt-2 text-base font-medium text-[var(--accent-light)]! underline! underline-offset-4 outline-none hover:text-white! focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-light)]">{link.label}</a>}
+              {link && <a href={link.href} className="mt-auto inline-flex min-h-[44px] items-center pt-2 text-base font-medium text-[var(--spark)]! underline! underline-offset-4 outline-none hover:text-white! focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--spark)]">{link.label}</a>}
             </RevealArticle>
           );
         })}

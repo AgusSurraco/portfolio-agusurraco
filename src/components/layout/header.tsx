@@ -37,7 +37,7 @@ export function Header() {
       <nav className="mx-auto flex h-full w-full max-w-[918px] items-center justify-between px-5 lg:w-[918px] lg:px-0">
         <a className="relative flex h-10 w-[52px] items-center justify-center font-display text-[29px] font-extrabold tracking-tight" href="/" aria-label="Ir al inicio" style={{ backgroundColor: "#FF57AB", color: "#0A0A0A" }}>NK</a>
         <div className="hidden items-center gap-8 font-sans text-[15px] uppercase tracking-[1px] text-white/85 lg:flex">
-          {navItems.map((item, i) => <a href={navLinks[i]} key={item}>{item}</a>)}
+          {navItems.map((item, i) => <a href={navLinks[i]} key={item} className="underline-offset-8 hover:text-[var(--spark,var(--accent-light))]! hover:underline! focus-visible:text-[var(--spark,var(--accent-light))]!">{item}</a>)}
         </div>
         <div className="hidden items-center gap-4 lg:flex">
           <OutlineButton>Contactar</OutlineButton>

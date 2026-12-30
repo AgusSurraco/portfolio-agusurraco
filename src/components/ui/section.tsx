@@ -7,7 +7,7 @@ export const card = "rounded-[var(--radius-xl)] border border-[var(--border-subt
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
     <p className="flex items-center gap-4 font-sans text-[12px] uppercase tracking-[3px] text-[var(--color-text-muted)]">
-      <span aria-hidden="true" className="h-px w-12 shrink-0 bg-[var(--accent-light)]" />
+      <span aria-hidden="true" className="h-0.5 w-12 shrink-0 bg-[var(--spark,var(--accent-light))]" />
       {children}
     </p>
   );

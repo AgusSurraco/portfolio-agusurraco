@@ -1,144 +1,64 @@
 import Image from "next/image";
 import { Header } from "@/components/layout/header";
 import { sparkButton } from "@/components/ui/button";
-import { glass } from "@/components/ui/chip";
 import { FoldText } from "@/components/ui/fold-text";
+import { container } from "@/components/ui/section";
 
 const meta = [
   { label: "Experiencia", value: "6 años" },
-  { label: "Hoy en uso", value: "Inspecciones, El Salvador\nTurnos, Ciudad de Buenos Aires" },
+  { label: "En producción", value: "El Salvador: Turismo\nPerú: Ambiente\nArgentina: RAFAM y turnos de la Ciudad" },
   { label: "Liderazgo", value: "Equipos en Julasoft, DeVP y Economía PBA" },
   { label: "Base", value: "Buenos Aires" },
 ];
 
+const handles = ["-left-2 -top-2", "-right-2 -top-2", "-left-2 -bottom-2", "-right-2 -bottom-2"];
+const titleSize = "clamp(56px, 16.5vw, 112px)";
+const titleStyle = { letterSpacing: "-0.045em", lineHeight: 0.92 };
+
 export function Hero() {
-  const introBlock = (
-    <div className="flex flex-col gap-3">
-      <div className="relative h-16 w-16 rounded-[var(--radius-lg)] bg-[var(--accent)]">
-        <span className="absolute -top-[6px] left-[10px] font-[var(--font-inter)] text-[96px] leading-[96px] text-[var(--on-accent)]">“</span>
-      </div>
-      <div className="font-display text-[32px] font-light leading-[38px] tracking-[-1.4px] text-white/75 md:w-[609px] md:text-[40px] md:leading-[47px] md:tracking-[-1.75px]">
-        <p>
-          Hola, soy <span className="font-semibold text-[var(--accent-light)]">Neky,</span>{" "}
-          <span className="font-sans font-semibold text-white/92">Product Designer.</span>{" "}
-          Mis diseños están en uso en dos países. Con IA, también llevo mis ideas a código.
-        </p>
-      </div>
-    </div>
-  );
-
-  const actions = (
-    <a href="#proyectos" className={sparkButton}>Ver proyectos</a>
-  );
-
-  const pillClass = "inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.18] bg-white/[0.06] px-4 py-2 font-sans text-[12px] font-medium uppercase tracking-[1px] sm:text-[13px] sm:tracking-[2px]";
-  const pill = (
-    <div className="flex flex-wrap justify-center gap-3 lg:flex-nowrap">
-      <span className={pillClass}>
-        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--spark)]" />
-        Product Designer · UX/UI
-      </span>
-      <span className={pillClass}>Desarrollo e implementación con IA</span>
-    </div>
-  );
-
   return (
-    <section
-      id="inicio"
-      className="relative h-auto overflow-hidden lg:h-[980px]"
-      style={{
-        backgroundColor: "var(--color-bg-base)",
-        backgroundImage:
-          "radial-gradient(circle at 75% 30%, color-mix(in srgb, var(--accent-mid) 18%, transparent), transparent 45%), radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 50%)",
-      }}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgb(255 255 255 / 4%) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 4%) 1px, transparent 1px)",
-          backgroundSize: "120px 120px",
-          maskImage: "radial-gradient(ellipse at 50% 45%, black 30%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(ellipse at 50% 45%, black 30%, transparent 75%)",
-        }}
-      />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[200px] bg-[linear-gradient(to_bottom,transparent,var(--color-bg-base))]" />
+    <section id="inicio" className="relative overflow-hidden bg-[var(--color-bg-base)]">
       <Header />
-
-      {/* Mobile & tablet layout */}
-      <div className="relative flex flex-col items-center px-5 pb-16 pt-[123px] text-center uppercase lg:hidden md:px-10">
-        <div className="mb-6">{pill}</div>
-        <h1 className="w-full font-display text-white md:hidden">
-          <FoldText text={"Agustina\nSurraco"} splitBy="char" hinge="top" trigger="mount" fontSize={36} fontWeight={800} color="#ffffff" />
-        </h1>
-        <h1 className="hidden w-full font-display text-white md:block">
-          <FoldText
-            text="Agustina Surraco"
-            splitBy="char"
-            hinge="top"
-            trigger="mount"
-            fontSize={60}
-            fontWeight={800}
-            color="#ffffff"
-            style={{ whiteSpace: "nowrap" }}
-          />
-        </h1>
-        <p className="mt-2 w-full text-base normal-case leading-6 text-white/35">Agustina “Neky” Surraco</p>
-        <div className="relative mt-10 h-[280px] w-[254px] shrink-0 md:h-[336px] md:w-[307px]">
-          <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-mid)] opacity-[0.3] blur-[120px]" />
-          <div className="relative h-[272px] w-[246px] overflow-hidden rounded-[var(--radius-xl)] shadow-[0_40px_60px_rgb(0_0_0_/_50%)] md:h-[326px] md:w-[296px]">
-            <Image src="/images/home/hero-portrait.png" alt="Retrato de Agustina Neky Surraco" width={296} height={326} className="h-full w-full object-cover" />
-            <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(132.214deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,.3) 100%)" }} />
-          </div>
-        </div>
-        <div className="mt-9 flex flex-col items-start text-left normal-case">{introBlock}</div>
-        <div className="mt-9">
-          {actions}
-        </div>
-      </div>
-
-      {/* Desktop layout */}
-      <div className="hidden lg:block">
-        <div className="absolute left-1/2 top-[133px] -translate-x-1/2">{pill}</div>
-        <div className="absolute left-1/2 top-[193px] flex -translate-x-1/2 flex-col items-center whitespace-nowrap uppercase">
-          <p style={{ maskImage: "linear-gradient(to bottom, black, transparent 85%)", WebkitMaskImage: "linear-gradient(to bottom, black, transparent 85%)" }} className="origin-center scale-y-[-1] whitespace-nowrap font-sans text-[83.599px] font-black leading-[71.059px] tracking-[-4.194px] text-white/12">Agustina Surraco</p>
-          <h1 className="font-display text-white">
-            <FoldText
-              text="Agustina Surraco"
-              splitBy="char"
-              hinge="top"
-              trigger="mount"
-              fontSize={83.599}
-              fontWeight={800}
-              color="#ffffff"
-              style={{ whiteSpace: "nowrap" }}
-            />
+      <div className={`${container} grid gap-14 pb-12 pt-[123px] lg:grid-cols-[1fr_340px] lg:items-center lg:gap-10 lg:pb-16 lg:pt-[139px]`}>
+        <div className="flex flex-col items-start">
+          <h1>
+            <span className="block text-lg font-medium leading-6 text-white/90 md:text-[22px]">Agustina “Neky” Surraco</span>
+            <span className="sr-only">, Product Designer</span>
+            <span aria-hidden="true" className="mt-4 block whitespace-nowrap font-display">
+              <span className="block"><FoldText text="Product" fontSize={titleSize} color="#ffffff" style={titleStyle} /></span>
+              <span className="block"><FoldText text="Designer" fontSize={titleSize} color="var(--spark)" style={titleStyle} /></span>
+            </span>
           </h1>
+          <p className="mt-6 text-base font-medium leading-6 text-white/90 md:text-lg">UX/UI · Desarrollo e implementación con IA</p>
+          <p className="mt-4 max-w-[540px] text-[22px] leading-[32px] tracking-[-.3px] text-white/80 md:text-[26px] md:leading-[38px]">
+            Hola, soy Neky. Mis diseños están en producción en{" "}
+            <strong className="whitespace-nowrap font-semibold text-[var(--spark)]">tres países</strong>. Con IA, también llevo mis ideas a código.
+          </p>
+          <a href="#proyectos" className={`${sparkButton} mt-9`}>Ver proyectos</a>
         </div>
-        <p className="absolute left-1/2 top-[353px] -translate-x-1/2 whitespace-nowrap text-center text-base leading-6 text-white/35">Agustina “Neky” Surraco</p>
 
-        <div className="absolute left-1/2 top-[454px] flex w-[960px] -translate-x-1/2 items-start gap-7">
-          <div className="relative h-[336px] w-[307.41px] shrink-0">
-            <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-mid)] opacity-[0.3] blur-[120px]" />
-            <div className="relative h-[325px] w-[294.845px] overflow-hidden rounded-[var(--radius-xl)] shadow-[0_40px_60px_rgb(0_0_0_/_50%)]">
-              <Image src="/images/home/hero-portrait.png" alt="Retrato de Agustina Neky Surraco" width={295} height={325} className="h-full w-full object-cover" />
-              <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(132.214deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,.3) 100%)" }} />
+        {/* Retrato con el mismo lenguaje que las ilustraciones de los casos: bloque de color, marco de selección y cursor */}
+        <div className="relative mx-auto w-full max-w-[300px] pb-6 lg:max-w-none">
+          <div aria-hidden="true" className="absolute -left-4 bottom-1 top-6 w-[72%] bg-[var(--spark)] lg:-left-6" />
+          <div className="relative aspect-[340/420] border-[3px] border-[var(--accent)]">
+            <div className="h-full w-full overflow-hidden">
+              <Image src="/images/home/hero-portrait.png" alt="Retrato de Agustina Neky Surraco" width={680} height={840} priority sizes="340px" className="h-full w-full object-cover" />
             </div>
+            {handles.map((position) => <span key={position} aria-hidden="true" className={`absolute h-3.5 w-3.5 border-[3px] border-[var(--accent)] bg-white ${position}`} />)}
           </div>
-          <div className="flex flex-col items-start gap-9">
-            {introBlock}
-            {actions}
+          <div aria-hidden="true" className="absolute -right-2 bottom-0 flex items-start lg:-right-6">
+            <svg width="34" height="34" viewBox="0 0 44 44" className="-mr-1 -mt-5"><path d="M4 4l12 34 6-14 14-6z" fill="var(--accent)" stroke="var(--color-bg-base)" strokeWidth="3" strokeLinejoin="round" /></svg>
+            <span className="rounded-[var(--radius-md)] bg-[var(--accent)] px-3.5 py-1.5 text-base font-semibold text-[var(--on-accent)]">Neky</span>
           </div>
         </div>
       </div>
 
-      <div className="relative z-10 lg:absolute lg:inset-x-0 lg:bottom-0">
-        <dl className={`${glass} mx-auto grid w-full max-w-[960px] grid-cols-2 gap-x-6 gap-y-4 rounded-t-[20px] border-b-0 px-6 py-5 md:grid-cols-4`}>
+      <div className={container}>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[var(--border-subtle)] py-7 md:grid-cols-[auto_1.5fr_1.2fr_auto] md:gap-x-12">
           {meta.map((item) => (
             <div key={item.label}>
-              <dt className="text-[11px] uppercase tracking-[2px] text-[var(--color-text-muted)]">{item.label}</dt>
-              <dd className="mt-1 whitespace-pre-line text-sm text-white/90">{item.value}</dd>
+              <dt className="text-[12px] uppercase tracking-[2px] text-[var(--spark)]">{item.label}</dt>
+              <dd className="mt-2 whitespace-pre-line text-base leading-6 text-white/90">{item.value}</dd>
             </div>
           ))}
         </dl>

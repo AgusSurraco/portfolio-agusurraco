@@ -9,7 +9,7 @@ export function EducationSection() {
         {education.map((item) => (
           <li key={item.title} className={`flex flex-col gap-1 border-t border-[var(--border-subtle)] md:flex-row md:items-baseline md:justify-between md:gap-8 ${item.featured ? "py-7" : "py-5"}`}>
             <div>
-              <h3 className={item.featured ? "font-display text-[24px] font-extrabold leading-[1.2] tracking-[-.5px] text-[var(--accent-light)] md:text-[30px]" : "text-[18px] font-medium leading-[26px] text-white/90"}>{item.title}</h3>
+              <h3 className={item.featured ? "font-display text-[24px] font-extrabold leading-[1.2] tracking-[-.5px] text-[var(--spark)] md:text-[30px]" : "text-[18px] font-medium leading-[26px] text-white/90"}>{item.title}</h3>
               <p className="mt-1 text-base leading-6 text-white/70">{item.institution}</p>
             </div>
             <p className="shrink-0 text-base leading-6 text-white/70">{item.years}</p>

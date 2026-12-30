@@ -31,7 +31,7 @@
   --accent-light: #FF7DBE;
   --accent-mid: #FF2D95;
   --on-accent: #0A0A0A;
-  --spark: #C8FF4D; /* Acento: solo para acciones y señales. El rosa es la marca. */
+  --spark: #C8FF4D; /* Acento: títulos clave, datos, enlaces y acciones. El rosa es la marca: logo, retrato y contacto. */
 }
 .theme-postsmart {
   --accent: #022BDC;
