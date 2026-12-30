@@ -2,13 +2,19 @@ import Image from "next/image";
 import type { ProjectStatus } from "@/content/projects";
 import { card } from "@/components/ui/section";
 
-type Props = { project: { slug: string; tag: string; title: string; summary: string; image: string; cardHeight: number; imageHeight: number; status: ProjectStatus; theme: string; logo?: { src: string; alt: string; width: number; height: number } }; /** Tarjeta ancha con resumen, para la home. */ wide?: boolean };
+type Props = { project: { slug: string; tag: string; title: string; summary: string; image: string; cardHeight: number; imageHeight: number; status: ProjectStatus; theme: string; badge?: string; logo?: { src: string; alt: string; width: number; height: number } }; /** Tarjeta ancha con resumen, para la home. */ wide?: boolean };
 
 export function ProjectCard({ project, wide = false }: Props) {
   const interactive = project.status !== "construction";
   const content = (
     <>
-      <div className="overflow-hidden">
+      <div className="relative overflow-hidden">
+        {project.badge && (
+          <span className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full bg-[var(--color-bg-base)] px-3 py-1 text-[13px] font-medium">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--spark,var(--accent-light))]" />
+            {project.badge}
+          </span>
+        )}
         <Image src={project.image} alt={`Vista previa del proyecto ${project.title}`} width={wide ? 466 : 300} height={wide ? 262 : project.imageHeight} style={wide ? undefined : { height: project.imageHeight }} className={`w-full object-cover ${wide ? "aspect-[16/9] scale-[1.02]" : ""} transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]`} />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">

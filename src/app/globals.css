@@ -63,6 +63,7 @@
 .cs-ghost { color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / 14%); }
 @keyframes cs-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .cs-marquee-track { animation: cs-marquee 30s linear infinite; }
+.client-track { animation: cs-marquee 90s linear infinite; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -71,5 +72,5 @@ a { color: inherit; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cs-marquee-track { animation: none; }
+  .cs-marquee-track, .client-track { animation: none; }
 }

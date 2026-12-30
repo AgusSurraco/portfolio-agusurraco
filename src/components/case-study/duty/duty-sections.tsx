@@ -384,7 +384,8 @@ export function DutyResults() {
 
 // El próximo caso publicado (saltea los que están en construcción).
 export function DutyNextCase() {
-  const next = featuredProjects.find((p) => p.slug !== duty.slug && p.status === "live");
+  const live = featuredProjects.filter((p) => p.status === "live");
+  const next = live[(live.findIndex((p) => p.slug === duty.slug) + 1) % live.length];
   if (!next) return null;
   return (
     <section aria-label="Siguiente caso" className="pt-20 md:pt-[120px]">

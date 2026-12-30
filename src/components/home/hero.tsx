@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { Header } from "@/components/layout/header";
-import { sparkButton } from "@/components/ui/button";
+import { brutalistButton, sparkButton } from "@/components/ui/button";
 import { glass } from "@/components/ui/chip";
 import { FoldText } from "@/components/ui/fold-text";
 
 const meta = [
   { label: "Experiencia", value: "6 años" },
-  { label: "Formación", value: "Seminario de posgrado en UX · UNLP" },
+  { label: "Hoy en uso", value: "App de inspecciones, El Salvador" },
+  { label: "Liderazgo", value: "Equipo de diseño de 3 personas" },
   { label: "Base", value: "Buenos Aires" },
-  { label: "Foco", value: "UX/UI · Producto" },
 ];
 
 export function Hero() {
@@ -23,8 +23,15 @@ export function Hero() {
           <span className="font-sans font-semibold text-white/92">Product Designer especializada en UX/UI</span>{" "}
           que lleva productos de la estrategia al MVP.
         </p>
-        <p className="font-sans font-light">Diseño con criterio de negocio y ejecución visual.</p>
+        <p className="font-sans font-light">Lideré el equipo de diseño de un sistema que usan 135 municipios.</p>
       </div>
+    </div>
+  );
+
+  const actions = (
+    <div className="flex flex-wrap justify-center gap-5">
+      <a href="#proyectos" className={sparkButton}>Ver proyectos</a>
+      <a href="#contacto" className={`${brutalistButton} uppercase`}>Contactar</a>
     </div>
   );
 
@@ -87,7 +94,7 @@ export function Hero() {
         </div>
         <div className="mt-9 flex flex-col items-start text-left normal-case">{introBlock}</div>
         <div className="mt-9">
-          <a href="#contacto" className={sparkButton}>Contactar</a>
+          {actions}
         </div>
       </div>
 
@@ -121,7 +128,7 @@ export function Hero() {
           </div>
           <div className="flex flex-col items-start gap-9">
             {introBlock}
-            <a href="#contacto" className={sparkButton}>Contactar</a>
+            {actions}
           </div>
         </div>
       </div>
