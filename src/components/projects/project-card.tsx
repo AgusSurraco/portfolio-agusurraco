@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ProjectStatus } from "@/content/projects";
 import { card } from "@/components/ui/section";
 
-type Props = { project: { slug: string; tag: string; title: string; summary: string; image: string; cardHeight: number; imageHeight: number; status: ProjectStatus; theme: string }; /** Tarjeta ancha con resumen, para la home. */ wide?: boolean };
+type Props = { project: { slug: string; tag: string; title: string; summary: string; image: string; cardHeight: number; imageHeight: number; status: ProjectStatus; theme: string; logo?: { src: string; alt: string; width: number; height: number } }; /** Tarjeta ancha con resumen, para la home. */ wide?: boolean };
 
 export function ProjectCard({ project, wide = false }: Props) {
   const interactive = project.status !== "construction";
@@ -12,7 +12,14 @@ export function ProjectCard({ project, wide = false }: Props) {
         <Image src={project.image} alt={`Vista previa del proyecto ${project.title}`} width={wide ? 466 : 300} height={wide ? 262 : project.imageHeight} style={wide ? undefined : { height: project.imageHeight }} className={`w-full object-cover ${wide ? "aspect-[16/9] scale-[1.02]" : ""} transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]`} />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <span className="w-fit rounded-full border border-white/[0.18] bg-white/[0.06] px-3 py-1 text-[10px]">{project.tag}</span>
+        <div className="flex items-center justify-between gap-3">
+          <span className="w-fit rounded-full border border-white/[0.18] bg-white/[0.06] px-3 py-1 text-[10px]">{project.tag}</span>
+          {project.logo && (
+            <span className="flex h-6 shrink-0 items-center rounded-full bg-white px-3">
+              <Image src={project.logo.src} alt={project.logo.alt} width={project.logo.width} height={project.logo.height} unoptimized className="h-3.5 w-auto" />
+            </span>
+          )}
+        </div>
         <h3 className="text-balance font-display text-2xl leading-[31px] tracking-[-.5px]">{project.title}</h3>
         {wide && <p className="text-base leading-6 text-white/70">{project.summary}</p>}
         <span aria-hidden="true" className={`ml-auto mt-auto flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] transition-colors duration-200 ${interactive ? "group-hover:border-transparent group-hover:bg-[var(--accent)] group-hover:text-[var(--on-accent)]" : ""}`}>→</span>
