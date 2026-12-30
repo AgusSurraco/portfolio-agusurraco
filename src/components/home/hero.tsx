@@ -21,7 +21,7 @@ export function Hero() {
         <p>
           Hola, soy <span className="font-semibold text-[var(--accent-light)]">Neky,</span>{" "}
           <span className="font-sans font-semibold text-white/92">Product Designer.</span>{" "}
-          Convierto problemas complejos en productos simples, de la investigación al código.
+          Mis diseños están en uso en dos países. Con IA, también llevo mis ideas a código.
         </p>
       </div>
     </div>
