@@ -47,8 +47,15 @@
   --on-accent: #0A0A0A;
   --cs-marquee-star: var(--on-accent);
 }
+/* Inspecciones RNT: azul de la app y verde menta */
+.theme-rnt {
+  --accent: #0F2F9E;
+  --accent-light: #8FE8BD;
+  --accent-mid: #1C49C9;
+  --on-accent: #FFFFFF;
+}
 /* Alias para no romper lo existente */
-.theme-nk, .theme-postsmart, .theme-duty {
+.theme-nk, .theme-postsmart, .theme-duty, .theme-rnt {
   --cs-accent: var(--accent);
   --cs-accent-light: var(--accent-light);
   --cs-accent-mid: var(--accent-mid);
