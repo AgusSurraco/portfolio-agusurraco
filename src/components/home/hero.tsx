@@ -35,11 +35,15 @@ export function Hero() {
     </div>
   );
 
+  const pillClass = "inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.18] bg-white/[0.06] px-4 py-2 font-sans text-[12px] font-medium uppercase tracking-[1px] sm:text-[13px] sm:tracking-[2px]";
   const pill = (
-    <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.18] bg-white/[0.06] px-4 py-2 font-sans text-[13px] font-medium tracking-[2px]">
-      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--spark)]" />
-      PRODUCT DESIGNER · UX/UI
-    </span>
+    <div className="flex flex-wrap justify-center gap-3 lg:flex-nowrap">
+      <span className={pillClass}>
+        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--spark)]" />
+        Product Designer · UX/UI
+      </span>
+      <span className={pillClass}>Desarrollo e implementación con IA</span>
+    </div>
   );
 
   return (
