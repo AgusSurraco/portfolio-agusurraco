@@ -124,9 +124,9 @@ export function DutyProblem() {
   const { problem } = duty;
   return (
     <section id="problema" aria-labelledby="problema-titulo" className="mt-20 scroll-mt-[83px] md:mt-[120px]">
-      <div className="relative h-[580px] overflow-hidden bg-[#0F1214] md:h-auto md:aspect-[1400/680] md:max-h-[820px] md:w-full">
+      <div className="relative h-[580px] overflow-hidden bg-[#0F1214] md:h-auto md:aspect-[1400/680] md:max-h-[max(820px,43vw)] md:w-full">
         {/* eslint-disable-next-line @next/next/no-img-element -- SVG animado: next/image no aporta nada acá */}
-        <img src={problem.image} alt={problem.alt} width={1400} height={760} loading="lazy" className="absolute inset-x-0 bottom-0 h-[400px] w-full object-cover object-[80%_100%] md:h-full md:object-[50%_100%]" />
+        <img src={problem.image} alt={problem.alt} width={1400} height={760} loading="lazy" className="absolute inset-x-0 bottom-0 h-[min(400px,97.4vw)] w-full object-cover object-[100%_100%] md:h-full md:object-[50%_100%]" />
         <div className={`relative pt-12 md:pt-[7vw] ${container}`}>
           <SectionLabel>{problem.label}</SectionLabel>
           <h2 id="problema-titulo" className="mt-6 max-w-[320px] font-display text-[40px] font-extrabold leading-[1.04] tracking-[-1.8px] md:max-w-[28vw] md:text-[clamp(36px,5vw,72px)] md:tracking-[-3px] xl:max-w-[360px]">{problem.title}</h2>

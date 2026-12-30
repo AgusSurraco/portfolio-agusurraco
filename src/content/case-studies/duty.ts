@@ -77,7 +77,7 @@ export const duty = {
     label: "02 — Problema",
     title: "Está solo, y la señal está lejos",
     image: "/images/duty/operario.svg",
-    alt: "Ilustración de un operario con casco y lente inteligente que cierra una válvula junto a una bomba que pierde. La única señal está en la central, a lo lejos",
+    alt: "Ilustración geométrica de un operario con casco y lente inteligente. A su lado, una válvula pierde agua. Una línea intenta llegar hasta la central, donde está la señal, y se corta antes",
     finding: "Le falta información para resolver un incidente, y por eso busca a un experto.",
     attribution: "Hallazgo principal · Síntesis de 5 entrevistas",
     question: "¿Cómo resuelve el incidente sin irse del lugar?",
