@@ -15,9 +15,9 @@ export function RntVisit() {
               <rect x="254" y="168" width={132} height={150} rx="10" fill="#f3e3c3" />
               <rect x="264" y="178" width={112} height={130} rx="4" fill="#a9e6ef" />
               <circle cx="350" cy="204" r="12" fill="#ffd66b" />
-              <path d="M264 284l42-58 8 6 10-6 52 62v20H264z" fill="#3b8f7a" />
-              <path d="M306 226l8 6 10-6 12 14-10 4-8-4-8 5-10-3z" fill="#e8f7ef" />
-              <path d="M264 292q30-14 58-4t54-4v24H264z" fill="#2c6f5d" />
+              <path d="M264 308v-22l48-66 48 66v22z" fill="#3b8f7a" />
+              <path d="M312 220l16 22h-32z" fill="#e8f7ef" />
+              <path d="M318 308l34-46 24 32v14z" fill="#2c6f5d" />
               <path d="M318 178h4v130h-4z" fill="#f3e3c3" />
             </g>
             <g fill="#f3e3c3">
@@ -33,90 +33,88 @@ export function RntVisit() {
               <rect x="591" y="256" width={18} height={16} rx="2" fill="#fff" />
             </g>
             <g className="ana">
-              <circle cx="142" cy="262" r="24" fill="#2b1a17" />
-              <ellipse cx="184" cy="286" rx="50" ry="55" fill="#2b1a17" />
-              <path d="M96 560V438q2-62 64-74h52q62 12 66 74v122z" fill="#f7f8fc" />
-              <path d="M170 318h40v50q-20 20-40 0z" fill="#b97f5a" />
-              <path d="M96 560V438q2-62 64-74l28 76 26-76q60 12 64 74v122z" fill="#2f5fe0" />
-              <path d="M160 364l28 76 26-76 10 4-32 104h-8l-34-104z" fill="#244bbd" />
-              <path d="M166 368l24 92 20-92" fill="none" stroke="#8fe8bd" strokeWidth="4" />
-              <rect x="172" y="456" width={38} height={48} rx="5" fill="#fff" />
-              <rect x="172" y="456" width={38} height={14} rx="5" fill="#0f2f9e" />
-              <circle cx="191" cy="482" r="7" fill="#c98d65" />
-              <path d="M180 497h22" stroke="#0f2f9e" strokeWidth="3" />
+              <path d="M104 560V446a78 78 0 0 1 78-78h24a78 78 0 0 1 78 78v114z" fill="#2f5fe0" />
+              <path d="M164 370h60l-30 58z" fill="#f7f8fc" />
+              <path d="M176 318h36v52l-18 18-18-18z" fill="#b97f5a" />
+              <path d="M166 370l28 62 28-62" fill="none" stroke="#8fe8bd" strokeWidth="4" />
+              <rect x="174" y="430" width={40} height={50} rx="5" fill="#fff" />
+              <path d="M174 444v-9a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v9z" fill="#0f2f9e" />
+              <circle cx="194" cy="458" r="7" fill="#cf9470" />
+              <path d="M184 473h20" stroke="#0f2f9e" strokeWidth="3" />
               <g className="cab">
-                <ellipse cx="194" cy="290" rx="41" ry="47" fill="#cf9470" />
-                <ellipse cx="158" cy="296" rx="8" ry="11" fill="#c08660" />
-                <circle cx="157" cy="309" r="3.500" fill="#8fe8bd" />
-                <path d="M150 288q-2-52 48-52 40 2 40 46-16-4-26-20-20 24-54 26z" fill="#2b1a17" />
+                <circle cx="136" cy="234" r="25" fill="#2b1a17" />
+                <path d="M152 252h84v20l15 23h-15v7a28 28 0 0 1-28 28h-8a48 48 0 0 1-48-48z" fill="#cf9470" />
+                <path d="M160 304a16 16 0 0 1-16-16v-22a50 50 0 0 1 50-50 42 42 0 0 1 42 42h-32a24 24 0 0 1-24 24v22z" fill="#2b1a17" />
+                <circle cx="180" cy="290" r="10" fill="#b97f5a" />
+                <circle cx="180" cy="307" r="4.500" fill="#8fe8bd" />
                 <g className="ojo">
-                  <ellipse cx="202" cy="288" rx="4" ry="5.500" fill="#1d1210" />
-                  <ellipse cx="225" cy="288" rx="4" ry="5.500" fill="#1d1210" />
+                  <circle cx="221" cy="281" r="5" fill="#1d1210" />
                 </g>
-                <path d="M194 276q8-6 15-1M219 275q7-4 12 1" fill="none" stroke="#2b1a17" strokeWidth="3.500" strokeLinecap="round" />
-                <path d="M216 292q7 10-2 12" fill="none" stroke="#a86f4a" strokeWidth="3" strokeLinecap="round" />
-                <path className="son" d="M200 315q10 9 21 0" fill="none" stroke="#7d2f2c" strokeWidth="3.500" strokeLinecap="round" />
-                <ellipse className="boc" cx="211" cy="317" rx="8" ry="6" fill="#7d2f2c" />
+                <path className="son" d="M236 314h-8a10 10 0 0 1-10-8" fill="none" stroke="#7d2f2c" strokeWidth="4" />
+                <path className="boc" d="M236 303a9 9 0 0 0 0 18z" fill="#7d2f2c" />
               </g>
               <g className="cel">
-                <path d="M252 424q24 40 14 84l54-42" fill="none" stroke="#f7f8fc" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M252 424q24 40 14 78" fill="none" stroke="#e4e8f5" strokeWidth="34" strokeLinecap="round" />
-                <circle cx="324" cy="462" r="17" fill="#cf9470" />
+                <path d="M264 440v66l52-34" fill="none" stroke="#dfe5f5" strokeWidth="34" strokeLinecap="round" strokeLinejoin="round" />
                 <g transform="rotate(-10 324 420)">
+                  <rect x="294" y="438" width={62} height={34} rx="9" fill="#b97f5a" />
                   <rect x="300" y="376" width={50} height={92} rx="9" fill="#0a0f24" />
                   <rect className="luz" x="304" y="381" width={42} height={82} rx="5" fill="#eef3ff" />
-                  <rect x="304" y="381" width={42} height={16} rx="5" fill="#0f2f9e" />
+                  <path d="M304 397v-11a5 5 0 0 1 5-5h32a5 5 0 0 1 5 5v11z" fill="#0f2f9e" />
                   <g fill="#8fe8bd">
                     <rect x="309" y="404" width={8} height={8} rx="2" />
                     <rect x="309" y="418" width={8} height={8} rx="2" />
                     <rect x="309" y="432" width={8} height={8} rx="2" />
                   </g>
                   <path d="M322 408h18M322 422h14M322 436h18" stroke="#9aa9d6" strokeWidth="3" />
+                  <rect x="342" y="444" width={14} height={10} rx="5" fill="#cf9470" />
+                  <rect x="342" y="457" width={14} height={10} rx="5" fill="#cf9470" />
                 </g>
-                <path d="M310 454q14-8 24 0" fill="none" stroke="#b97f5a" strokeWidth="9" strokeLinecap="round" />
               </g>
+              <path d="M130 446v100" stroke="#f7f8fc" strokeWidth="36" strokeLinecap="round" />
               <g className="ded">
-                <path d="M116 436q-8 66 34 84l116-28" fill="none" stroke="#e9edf8" strokeWidth="34" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M270 490l34-46" stroke="#cf9470" strokeWidth="11" strokeLinecap="round" />
-                <circle cx="270" cy="490" r="16" fill="#cf9470" />
+                <path d="M130 446v62h112" fill="none" stroke="#f7f8fc" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
+                <g transform="rotate(-38 262 502)">
+                  <rect x="244" y="487" width={36} height={30} rx="9" fill="#cf9470" />
+                  <rect x="270" y="487" width={42} height={11} rx="5.500" fill="#cf9470" />
+                </g>
+                <path d="M242 490v36" stroke="#8fe8bd" strokeWidth="8" />
               </g>
             </g>
             <g className="pep">
-              <path d="M368 560V442q2-64 64-76h56q64 12 68 76v118z" fill="#ffb27a" />
-              <path d="M438 318h42v52q-20 18-42 0z" fill="#8d5a3c" />
-              <path d="M430 366l28 24 30-24 10 6-26 40-14-16-16 16-24-40z" fill="#ffc899" />
-              <path d="M414 432h90v128h-90z" fill="#0c1a4d" />
-              <path d="M420 434l-6-62M498 434l8-62" stroke="#0c1a4d" strokeWidth="10" />
-              <rect x="436" y="478" width={46} height={34} rx="5" fill="none" stroke="#8fe8bd" strokeWidth="3" />
+              <path d="M368 560V446a78 78 0 0 1 78-78h24a78 78 0 0 1 78 78v114z" fill="#ffb27a" />
+              <path d="M426 370h64l-32 36z" fill="#ffd9b3" />
+              <path d="M440 318h36v52l-18 18-18-18z" fill="#8d5a3c" />
+              <path d="M420 374v62M496 374v62" stroke="#0c1a4d" strokeWidth="12" />
+              <rect x="410" y="432" width={96} height={128} rx="6" fill="#0c1a4d" />
+              <rect x="436" y="472" width={44} height={34} rx="5" fill="none" stroke="#8fe8bd" strokeWidth="4" />
               <g className="cab">
-                <ellipse cx="456" cy="284" rx="42" ry="49" fill="#a86f4a" />
-                <ellipse cx="495" cy="290" rx="8" ry="11" fill="#965f3d" />
-                <path d="M412 272q-4-46 46-46t46 52l-8 6q-4-26-18-34-30 14-66 22z" fill="#1c1413" />
+                <path d="M500 238h-84v34l-15 23h15v7a28 28 0 0 0 28 28h8a48 48 0 0 0 48-48z" fill="#a86f4a" />
+                <path d="M410 256v-14a30 30 0 0 1 30-30h30a38 38 0 0 1 38 38v44h-26v-20a18 18 0 0 0-18-18z" fill="#1c1413" />
+                <circle cx="472" cy="290" r="10" fill="#8d5a3c" />
                 <g className="ojo">
-                  <ellipse cx="426" cy="284" rx="4" ry="5.500" fill="#130c0a" />
-                  <ellipse cx="450" cy="284" rx="4" ry="5.500" fill="#130c0a" />
+                  <circle cx="431" cy="281" r="5" fill="#130c0a" />
                 </g>
-                <path d="M417 270q7-7 14-4M443 266q9-3 15 4" fill="none" stroke="#1c1413" strokeWidth="4" strokeLinecap="round" />
-                <path d="M436 288q-8 11 2 13" fill="none" stroke="#83502f" strokeWidth="3" strokeLinecap="round" />
-                <path d="M420 309q8-8 18-3 10-5 20 3-10 4-20 1-10 3-18-1z" fill="#1c1413" />
-                <path className="son" d="M430 317q9 7 18 0" fill="none" stroke="#5e1f1c" strokeWidth="3.500" strokeLinecap="round" />
-                <ellipse className="boc" cx="439" cy="319" rx="8" ry="5.500" fill="#5e1f1c" />
+                <path d="M408 312a17 17 0 0 1 34 0z" fill="#1c1413" />
+                <path className="son" d="M416 320h14" fill="none" stroke="#5e1f1c" strokeWidth="4" />
+                <path className="boc" d="M416 313a8 8 0 0 1 0 16z" fill="#5e1f1c" />
               </g>
               <g className="bi">
-                <path d="M392 434q-20 40-6 96" fill="none" stroke="#ffa365" strokeWidth="36" strokeLinecap="round" />
+                <path d="M390 446v100" fill="none" stroke="#ff9f5f" strokeWidth="36" strokeLinecap="round" />
               </g>
               <g className="bf">
-                <path d="M392 434q-24 40-14 74l-14-8" fill="none" stroke="#ffa365" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M356 482l-20-32" stroke="#a86f4a" strokeWidth="11" strokeLinecap="round" />
-                <circle cx="359" cy="488" r="16" fill="#a86f4a" />
+                <path d="M390 446v62h-14" fill="none" stroke="#ff9f5f" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
+                <g transform="rotate(48 362 498)">
+                  <rect x="344" y="483" width={36} height={30} rx="9" fill="#a86f4a" />
+                  <rect x="316" y="483" width={40} height={11} rx="5.500" fill="#a86f4a" />
+                </g>
               </g>
               <g className="bd">
-                <path d="M532 434q22 40 8 96" fill="none" stroke="#ffa365" strokeWidth="36" strokeLinecap="round" />
+                <path d="M526 446v100" fill="none" stroke="#ff9f5f" strokeWidth="36" strokeLinecap="round" />
               </g>
               <g className="bs">
-                <path d="M530 432l46-6 12-62" fill="none" stroke="#ffa365" strokeWidth="34" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M590 340l6-28" stroke="#a86f4a" strokeWidth="10" strokeLinecap="round" />
-                <circle cx="589" cy="346" r="16" fill="#a86f4a" />
+                <path d="M526 446h58v-62" fill="none" stroke="#ff9f5f" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
+                <rect x="569" y="342" width={30} height={36} rx="9" fill="#a86f4a" />
+                <rect x="588" y="314" width={11} height={40} rx="5.500" fill="#a86f4a" />
               </g>
             </g>
             <path d="M0 526h640v34H0z" fill="#f3e3c3" />
